@@ -6,8 +6,8 @@ import { asset } from '@/utils/asset'
 </script>
 
 <template>
-  <section class="container-page flex flex-wrap items-center gap-12 pt-14 pb-20 sm:pt-20 sm:pb-24">
-    <div class="flex min-w-0 flex-[1_1_440px] flex-col items-start gap-6">
+  <section class="container-page grid items-center gap-12 pt-14 pb-20 sm:pt-20 sm:pb-24 lg:grid-cols-[minmax(0,1fr)_360px]">
+    <div class="flex min-w-0 flex-col items-start gap-6">
       <p
         class="rise inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-sm text-muted"
       >
@@ -62,7 +62,7 @@ import { asset } from '@/utils/asset'
       </ul>
     </div>
 
-    <div class="rise mx-auto w-full max-w-[360px] min-w-0 flex-[0_1_360px]" style="--d: 200ms">
+    <div class="rise order-first mx-auto w-full max-w-[360px] min-w-0 lg:order-none" style="--d: 200ms">
       <div class="float aspect-[4/4.6] overflow-hidden rounded-[28px] border border-line">
         <img
           v-if="site.photo"
