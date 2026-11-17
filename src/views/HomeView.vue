@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import HeroSection from '@/components/home/HeroSection.vue'
 import ProjectsSection from '@/components/home/ProjectsSection.vue'
 import SkillsSection from '@/components/home/SkillsSection.vue'

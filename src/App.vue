@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { nextTick, ref } from 'vue'
 import { RouterView, useRouter } from 'vue-router'
 import AppHeader from '@/components/layout/AppHeader.vue'
@@ -6,7 +6,7 @@ import AppFooter from '@/components/layout/AppFooter.vue'
 import ScrollProgress from '@/components/layout/ScrollProgress.vue'
 import BackToTop from '@/components/layout/BackToTop.vue'
 
-const mainEl = ref(null)
+const mainEl = ref<HTMLElement | null>(null)
 const router = useRouter()
 
 // After moving to a different page, put keyboard and screen-reader focus on

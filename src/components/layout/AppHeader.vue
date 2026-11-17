@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
@@ -6,6 +6,7 @@ import ThemeToggle from '@/components/ui/ThemeToggle.vue'
 import { useScroll } from '@/composables/useScroll'
 import { activeSection } from '@/composables/useActiveSection'
 import { navigation, site } from '@/data/site'
+import type { NavItem } from '@/types'
 
 const HIDE_AFTER = 160 // px scrolled before the header may hide
 
@@ -26,15 +27,15 @@ const hidden = computed(
 )
 const scrolled = computed(() => y.value > 8)
 
-const isActive = (item) => route.name === 'home' && activeSection.value === item.hash.slice(1)
+const isActive = (item: NavItem) => route.name === 'home' && activeSection.value === item.hash.slice(1)
 
-function onFocusIn(event) {
-  keyboardFocusInside.value = event.target.matches(':focus-visible')
+function onFocusIn(event: FocusEvent) {
+  keyboardFocusInside.value = (event.target as HTMLElement).matches(':focus-visible')
 }
 function onFocusOut() {
   keyboardFocusInside.value = false
 }
-function onKeydown(event) {
+function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') menuOpen.value = false
 }
 

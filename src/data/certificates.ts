@@ -1,25 +1,11 @@
+import type { Certificate } from '@/types'
+
 /**
  * Your certificates. Each one gets a row on the home page and its own page at
  * /certificates/<slug>.
- *
- * @typedef {Object} Certificate
- * @property {string} slug
- * @property {string} title
- * @property {string} issuer
- * @property {string} date
- * @property {string} tag             short topic label, e.g. 'Cloud'
- * @property {string} [image]         '/media/certificates/....png'. '' = placeholder
- * @property {'landscape'|'portrait'} [orientation]
- * @property {string} [file]          downloadable PDF
- * @property {string} [verifyUrl]     issuer's verification page
- * @property {string} [credentialId]
- * @property {string} [expires]
- * @property {string} description     what you learned
- * @property {string[]} topics
  */
 
-/** @type {Certificate[]} */
-export const certificates = [
+export const certificates: Certificate[] = [
   {
     slug: 'certificate-one',
     title: '[Certificate name 1]',

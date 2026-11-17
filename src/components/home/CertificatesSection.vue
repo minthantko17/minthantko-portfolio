@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
@@ -39,7 +39,7 @@ import { certificates } from '@/data/certificates'
             class="hidden h-[60px] w-[88px] translate-x-3 overflow-hidden rounded-lg border border-line opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 md:block"
           >
             <MediaFrame
-              :item="{ type: 'image', src: certificate.image, label: 'Preview' }"
+              :item="{ type: 'image', src: certificate.image ?? '', label: 'Preview' }"
               variant="thumb"
             />
           </span>

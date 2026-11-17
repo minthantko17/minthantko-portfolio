@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed, ref } from 'vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import ProjectCard from './ProjectCard.vue'

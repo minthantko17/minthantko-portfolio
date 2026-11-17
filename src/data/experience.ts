@@ -1,8 +1,10 @@
+import type { TimelineEntry } from '@/types'
+
 /**
  * Education, internships, hackathons, open-source work and awards.
  * Newest first reads best.
  */
-export const timeline = [
+export const timeline: TimelineEntry[] = [
   {
     period: '[Mon YYYY] - [Mon YYYY]',
     title: '[Degree, e.g. B.Sc. in Computer Science]',

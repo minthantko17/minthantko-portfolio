@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 /**
  * Fullscreen media viewer built on the native <dialog>, which gives us a
  * focus trap, Esc to close and focus restore without extra code.
@@ -8,30 +8,30 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import MediaFrame from './MediaFrame.vue'
+import type { MediaItem } from '@/types'
 
-const props = defineProps({
-  items: { type: Array, required: true },
-  title: { type: String, default: 'Media' },
+const props = withDefaults(defineProps<{ items: MediaItem[]; title?: string }>(), {
+  title: 'Media',
 })
 const open = defineModel('open', { type: Boolean, default: false })
 const index = defineModel('index', { type: Number, default: 0 })
 
-const dialog = ref(null)
+const dialog = ref<HTMLDialogElement | null>(null)
 const total = computed(() => props.items.length)
 const current = computed(() => props.items[index.value])
 const hasMany = computed(() => total.value > 1)
 
-function step(delta) {
+function step(delta: number) {
   index.value = (index.value + delta + total.value) % total.value
 }
 
-function onKeydown(event) {
+function onKeydown(event: KeyboardEvent) {
   if (!hasMany.value) return
   if (event.key === 'ArrowRight') step(1)
   if (event.key === 'ArrowLeft') step(-1)
 }
 
-function lockScroll(locked) {
+function lockScroll(locked: boolean) {
   document.documentElement.style.overflow = locked ? 'hidden' : ''
 }
 

@@ -7,8 +7,8 @@ export const activeSection = ref('')
  * Call from the page that owns the sections. The header reads `activeSection`
  * to highlight the matching nav link.
  */
-export function useSectionObserver(ids) {
-  let observer = null
+export function useSectionObserver(ids: string[]) {
+  let observer: IntersectionObserver | null = null
 
   onMounted(() => {
     if (!('IntersectionObserver' in window)) return

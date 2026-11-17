@@ -1,3 +1,5 @@
+import type { MediaItem, Project } from '@/types'
+
 /**
  * Your projects. Add a project by copying one object and changing its values;
  * it gets a card on the home page and its own page at /projects/<slug>.
@@ -5,36 +7,10 @@
  * MEDIA
  * Put files in public/media/ and list them in `media`. The first item is shown
  * first. Leave `src` empty to keep a labelled placeholder slot.
- *
- * @typedef {Object} MediaItem
- * @property {'image'|'video'} type
- * @property {string} src            '/media/...' path or full URL. '' = placeholder
- * @property {string} label          short name, shown on thumbnails
- * @property {string} [alt]          describe the image for screen readers
- * @property {'landscape'|'portrait'} [orientation]  default 'landscape'
- * @property {string} [poster]       still image for a video
- *
- * @typedef {Object} Project
- * @property {string} slug           used in the URL, lowercase-with-dashes
- * @property {string} title
- * @property {string} category       also used as a filter on the home page
- * @property {string} year
- * @property {string} summary        one sentence for the card
- * @property {string} brief          short text next to the media
- * @property {string[]} tags
- * @property {string} [cover]        card image; falls back to a placeholder
- * @property {{label: string, value: string}[]} facts
- * @property {{label: string, href: string}[]} links   first one is the main button
- * @property {MediaItem[]} media
- * @property {string[]} overview     paragraphs
- * @property {{title: string, text: string}[]} features
- * @property {{group: string, items: string[]}[]} stack
- * @property {{title: string, text: string}[]} challenges
- * @property {string[]} results      paragraphs
  */
 
 /** Placeholder media set, mixing portrait and landscape slots. */
-const placeholderMedia = () => [
+const placeholderMedia = (): MediaItem[] => [
   { type: 'image', src: '', label: 'Poster', orientation: 'portrait' },
   { type: 'video', src: '', label: 'Demo video', orientation: 'landscape' },
   { type: 'image', src: '', label: 'Screenshot 1', orientation: 'landscape' },
@@ -44,7 +20,7 @@ const placeholderMedia = () => [
 ]
 
 /** Placeholder long-form content, shared by the sample projects. */
-const placeholderDetails = () => ({
+const placeholderDetails = (): Omit<Project, 'slug' | 'title' | 'category' | 'year' | 'summary' | 'tags' | 'cover' | 'stack'> => ({
   brief:
     '[Three or four sentences: the problem, who it is for, and what the app does. Keep this short; the full story goes below.]',
   facts: [
@@ -76,8 +52,7 @@ const placeholderDetails = () => ({
   ],
 })
 
-/** @type {Project[]} */
-export const projects = [
+export const projects: Project[] = [
   {
     slug: 'project-one',
     title: '[Project name 1]',

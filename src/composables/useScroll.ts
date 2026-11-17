@@ -10,7 +10,7 @@ import { ref } from 'vue'
  */
 const y = ref(0)
 const progress = ref(0)
-const direction = ref('up')
+const direction = ref<'up' | 'down'>('up')
 
 const DIRECTION_THRESHOLD = 6 // ignore tiny jitters
 let started = false

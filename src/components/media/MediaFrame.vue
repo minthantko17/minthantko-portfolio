@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 /**
  * Renders one media item: an image, a video, or a labelled placeholder when
  * the item has no `src` yet.
@@ -12,15 +12,15 @@
 import { computed } from 'vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import { asset } from '@/utils/asset'
+import type { MediaItem } from '@/types'
 
-const props = defineProps({
-  item: { type: Object, required: true },
-  variant: {
-    type: String,
-    default: 'stage',
-    validator: (v) => ['stage', 'thumb', 'cover'].includes(v),
-  },
-})
+const props = withDefaults(
+  defineProps<{
+    item: MediaItem
+    variant?: 'stage' | 'thumb' | 'cover'
+  }>(),
+  { variant: 'stage' },
+)
 
 const src = computed(() => asset(props.item.src))
 const poster = computed(() => asset(props.item.poster))

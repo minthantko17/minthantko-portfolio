@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useScroll } from '@/composables/useScroll'
 
 const { progress } = useScroll()

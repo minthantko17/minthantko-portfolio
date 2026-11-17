@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import { timeline } from '@/data/experience'
 </script>

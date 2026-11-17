@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed, ref } from 'vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import MediaFrame from '@/components/media/MediaFrame.vue'
@@ -12,15 +12,14 @@ import { usePageTitle } from '@/composables/usePageTitle'
 import { certificates } from '@/data/certificates'
 import { asset } from '@/utils/asset'
 import { adjacent, findBySlug } from '@/utils/collection'
+import type { Certificate, Fact, MediaItem, NeighbourLink } from '@/types'
 
-const props = defineProps({
-  slug: { type: String, required: true },
-})
+const props = defineProps<{ slug: string }>()
 
 const certificate = computed(() => findBySlug(certificates, props.slug))
 const lightboxOpen = ref(false)
 
-const media = computed(() => ({
+const media = computed<MediaItem>(() => ({
   type: 'image',
   src: certificate.value?.image ?? '',
   label: 'Certificate',
@@ -28,16 +27,20 @@ const media = computed(() => ({
   orientation: certificate.value?.orientation ?? 'landscape',
 }))
 
-const facts = computed(() => [
-  { label: 'Issuer', value: certificate.value.issuer },
-  { label: 'Issued', value: certificate.value.date },
-  { label: 'Expires', value: certificate.value.expires },
-  { label: 'Credential ID', value: certificate.value.credentialId },
-])
+const facts = computed<Fact[]>(() => {
+  const c = certificate.value
+  if (!c) return []
+  return [
+    { label: 'Issuer', value: c.issuer },
+    { label: 'Issued', value: c.date },
+    { label: 'Expires', value: c.expires ?? '' },
+    { label: 'Credential ID', value: c.credentialId ?? '' },
+  ]
+})
 
 const neighbours = computed(() => {
   const { prev, next } = adjacent(certificates, props.slug)
-  const toLink = (c) =>
+  const toLink = (c: Certificate | null): NeighbourLink | null =>
     c && { to: { name: 'certificate', params: { slug: c.slug } }, title: c.title }
   return { prev: toLink(prev), next: toLink(next) }
 })

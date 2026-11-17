@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 /**
  * Store-page style gallery: a large stage plus a horizontally scrollable
  * thumbnail strip. Works with mouse, touch (swipe) and keyboard (arrow keys).
@@ -8,25 +8,25 @@ import { computed, nextTick, ref, watch } from 'vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import MediaFrame from './MediaFrame.vue'
 import MediaLightbox from './MediaLightbox.vue'
+import type { MediaItem } from '@/types'
 
-const props = defineProps({
-  items: { type: Array, required: true },
-  title: { type: String, default: 'Project' },
+const props = withDefaults(defineProps<{ items: MediaItem[]; title?: string }>(), {
+  title: 'Project',
 })
 
 const SWIPE_DISTANCE = 48 // px
 
 const index = ref(0)
 const lightboxOpen = ref(false)
-const strip = ref(null)
-const thumbs = ref([])
+const strip = ref<HTMLElement | null>(null)
+const thumbs = ref<HTMLElement[]>([])
 
 const total = computed(() => props.items.length)
 const current = computed(() => props.items[index.value])
 const hasMany = computed(() => total.value > 1)
 const playingVideo = computed(() => current.value?.type === 'video' && !!current.value?.src)
 
-function go(target) {
+function go(target: number) {
   index.value = (target + total.value) % total.value
 }
 
@@ -44,18 +44,18 @@ async function centreThumb() {
 }
 watch(index, centreThumb)
 
-function onKeydown(event) {
+function onKeydown(event: KeyboardEvent) {
   if (!hasMany.value) return
   if (event.key === 'ArrowRight') go(index.value + 1)
   if (event.key === 'ArrowLeft') go(index.value - 1)
 }
 
 // Swipe on touch screens. Skipped over a playing video so its controls work.
-let touchStartX = null
-function onTouchStart(event) {
+let touchStartX: number | null = null
+function onTouchStart(event: TouchEvent) {
   touchStartX = playingVideo.value ? null : event.changedTouches[0].clientX
 }
-function onTouchEnd(event) {
+function onTouchEnd(event: TouchEvent) {
   if (touchStartX === null || !hasMany.value) return
   const distance = event.changedTouches[0].clientX - touchStartX
   if (Math.abs(distance) > SWIPE_DISTANCE) go(index.value + (distance < 0 ? 1 : -1))

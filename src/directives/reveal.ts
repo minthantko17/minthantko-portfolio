@@ -7,21 +7,23 @@
  * Content stays visible if JavaScript or IntersectionObserver is unavailable,
  * and the animation is skipped for visitors who prefer reduced motion.
  */
+import type { Directive } from 'vue'
+
 const DURATION = 700
-const delays = new WeakMap()
+const delays = new WeakMap<Element, number>()
 
 const supported =
   typeof window !== 'undefined' &&
   'IntersectionObserver' in window &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const observer = supported
+const observer: IntersectionObserver | null = supported
   ? new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue
-          const el = entry.target
-          observer.unobserve(el)
+          const el = entry.target as HTMLElement
+          observer?.unobserve(el)
           el.classList.add('is-visible')
           // Clean up afterwards so the element's own hover transitions are not
           // slowed down by the reveal timing.
@@ -35,7 +37,7 @@ const observer = supported
     )
   : null
 
-export const vReveal = {
+export const vReveal: Directive<HTMLElement, number | string | undefined> = {
   mounted(el, binding) {
     if (!observer) return
     const delay = Number(binding.value) || 0

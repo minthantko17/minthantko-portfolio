@@ -2,7 +2,7 @@
  * Icon paths for <AppIcon name="...">. All icons are drawn on a 24x24 grid
  * with strokes. Add an icon by adding a key here.
  */
-export const icons = {
+export const icons: Record<string, string> = {
   'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
   'arrow-left': '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   'arrow-up': '<path d="M12 19V5M6 11l6-6 6 6"/>',

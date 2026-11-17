@@ -1,8 +1,10 @@
 import { computed, ref } from 'vue'
 
+type Theme = 'light' | 'dark'
+
 const STORAGE_KEY = 'theme'
 
-function initialTheme() {
+function initialTheme(): Theme {
   if (typeof window === 'undefined') return 'light'
   // index.html already applied the saved or system theme before first paint.
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
@@ -10,7 +12,7 @@ function initialTheme() {
 
 const theme = ref(initialTheme())
 
-function setTheme(value) {
+function setTheme(value: Theme) {
   theme.value = value
   document.documentElement.classList.toggle('dark', value === 'dark')
   try {

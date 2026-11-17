@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import AppIcon from '@/components/ui/AppIcon.vue'
 import { site } from '@/data/site'
 </script>

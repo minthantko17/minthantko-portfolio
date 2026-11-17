@@ -1,11 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import MediaFrame from '@/components/media/MediaFrame.vue'
+import type { Project } from '@/types'
 
-defineProps({
-  project: { type: Object, required: true },
-})
+defineProps<{ project: Project }>()
 </script>
 
 <template>
@@ -16,7 +15,7 @@ defineProps({
     <div class="aspect-[16/10] overflow-hidden border-b border-line">
       <div class="h-full w-full transition-transform duration-500 group-hover:scale-105">
         <MediaFrame
-          :item="{ type: 'image', src: project.cover, label: 'Cover image', alt: '' }"
+          :item="{ type: 'image', src: project.cover ?? '', label: 'Cover image', alt: '' }"
           variant="cover"
         />
       </div>

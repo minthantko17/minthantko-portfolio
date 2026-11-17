@@ -1,8 +1,8 @@
-<script setup>
-defineProps({
-  /** [{ label, value }] — entries with an empty value are skipped. */
-  facts: { type: Array, required: true },
-})
+<script setup lang="ts">
+import type { Fact } from '@/types'
+
+/** Entries with an empty value are skipped. */
+defineProps<{ facts: Fact[] }>()
 </script>
 
 <template>

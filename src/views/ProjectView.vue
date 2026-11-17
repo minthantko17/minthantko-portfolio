@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import MediaGallery from '@/components/media/MediaGallery.vue'
@@ -10,16 +10,16 @@ import NotFoundView from './NotFoundView.vue'
 import { usePageTitle } from '@/composables/usePageTitle'
 import { projects } from '@/data/projects'
 import { adjacent, findBySlug } from '@/utils/collection'
+import type { NeighbourLink, Project } from '@/types'
 
-const props = defineProps({
-  slug: { type: String, required: true },
-})
+const props = defineProps<{ slug: string }>()
 
 const project = computed(() => findBySlug(projects, props.slug))
 
 const neighbours = computed(() => {
   const { prev, next } = adjacent(projects, props.slug)
-  const toLink = (p) => p && { to: { name: 'project', params: { slug: p.slug } }, title: p.title }
+  const toLink = (p: Project | null): NeighbourLink | null =>
+    p && { to: { name: 'project', params: { slug: p.slug } }, title: p.title }
   return { prev: toLink(prev), next: toLink(next) }
 })
 

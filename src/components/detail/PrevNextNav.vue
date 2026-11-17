@@ -1,13 +1,13 @@
-<script setup>
+<script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import type { NeighbourLink } from '@/types'
 
-defineProps({
-  /** { to, title } or null */
-  prev: { type: Object, default: null },
-  next: { type: Object, default: null },
+defineProps<{
+  prev?: NeighbourLink | null
+  next?: NeighbourLink | null
   /** e.g. 'project' -> "Previous project" */
-  noun: { type: String, required: true },
-})
+  noun: string
+}>()
 </script>
 
 <template>

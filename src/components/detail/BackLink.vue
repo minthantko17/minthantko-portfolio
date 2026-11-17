@@ -1,11 +1,11 @@
-<script setup>
-import { RouterLink } from 'vue-router'
+<script setup lang="ts">
+import { RouterLink, type RouteLocationRaw } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
 
-defineProps({
-  to: { type: [String, Object], required: true },
-  label: { type: String, required: true },
-})
+defineProps<{
+  to: RouteLocationRaw
+  label: string
+}>()
 </script>
 
 <template>

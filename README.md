@@ -33,11 +33,11 @@ You should not need to touch any component to fill the site in. Everything in
 
 | What                               | Where                      |
 | ---------------------------------- | -------------------------- |
-| Name, intro, email, socials, about | `src/data/site.js`         |
-| Projects                           | `src/data/projects.js`     |
-| Certificates                       | `src/data/certificates.js` |
-| Skills                             | `src/data/skills.js`       |
-| Education and experience           | `src/data/experience.js`   |
+| Name, intro, email, socials, about | `src/data/site.ts`         |
+| Projects                           | `src/data/projects.ts`     |
+| Certificates                       | `src/data/certificates.ts` |
+| Skills                             | `src/data/skills.ts`       |
+| Education and experience           | `src/data/experience.ts`   |
 | Images, videos, PDFs               | `public/media/`            |
 
 ### Adding images and videos
@@ -70,7 +70,7 @@ Project filter buttons come from the `category` values.
 src/
   assets/main.css        design tokens (colours, fonts), shared classes, animations
   data/                  ALL site content lives here
-  router/index.js        pages and scroll behaviour
+  router/index.ts        pages and scroll behaviour
   views/                 one file per page (Home, Project, Certificate, NotFound)
   components/
     layout/              header, footer, scroll progress bar, back-to-top button
@@ -79,18 +79,19 @@ src/
     detail/              pieces shared by the project and certificate pages
     ui/                  icons, theme toggle, section heading
   composables/           reusable logic: useScroll, useTheme, useActiveSection, usePageTitle
-  directives/reveal.js   v-reveal scroll animation
+  directives/reveal.ts   v-reveal scroll animation
   utils/                 small helpers
+  types/                 shared TypeScript types (Project, Certificate, ...)
 ```
 
 ## Common changes
 
 - **Colours:** edit the variables at the top of `src/assets/main.css` (`:root` for light, `.dark` for dark). Every component follows.
 - **Fonts:** change the Google Fonts link in `index.html` and the `--font-*` values in `main.css`.
-- **Reorder or remove home sections:** edit `src/views/HomeView.vue`, then update `navigation` in `src/data/site.js`.
+- **Reorder or remove home sections:** edit `src/views/HomeView.vue`, then update `navigation` in `src/data/site.ts`.
 - **New home section:** add a component in `src/components/home/`, give its `<section>` an `id`, include it in `HomeView.vue`, and add a `navigation` entry.
-- **New page:** add a view in `src/views/` and a route in `src/router/index.js`.
-- **New icon:** add a path to `src/components/ui/icons.js`, then use `<AppIcon name="..." />`.
+- **New page:** add a view in `src/views/` and a route in `src/router/index.ts`.
+- **New icon:** add a path to `src/components/ui/icons.ts`, then use `<AppIcon name="..." />`.
 - **Animate something on scroll:** add `v-reveal` (or `v-reveal="150"` for a delay in ms).
 
 ## Built-in behaviour
@@ -112,4 +113,4 @@ The site uses clean URLs (`/projects/my-app`), so the host must serve
 `index.html` for unknown paths:
 
 - **Vercel / Netlify / Cloudflare Pages:** choose the Vite preset; on Netlify add a `public/_redirects` file containing `/* /index.html 200`.
-- **GitHub Pages:** set `base: '/your-repo/'` in `vite.config.js` and copy `dist/index.html` to `dist/404.html` after building.
+- **GitHub Pages:** set `base: '/your-repo/'` in `vite.config.ts` and copy `dist/index.html` to `dist/404.html` after building.

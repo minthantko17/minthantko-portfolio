@@ -1,10 +1,7 @@
-<script setup>
+<script setup lang="ts">
 import { icons } from './icons'
 
-defineProps({
-  name: { type: String, required: true },
-  size: { type: [Number, String], default: 20 },
-})
+withDefaults(defineProps<{ name: string; size?: number | string }>(), { size: 20 })
 </script>
 
 <template>

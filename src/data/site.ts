@@ -1,3 +1,5 @@
+import type { NavItem } from '@/types'
+
 /**
  * Your personal details. Everything in [brackets] is a placeholder: replace it.
  * Media paths point to files in public/ (for example '/media/photo.jpg').
@@ -47,7 +49,7 @@ export const site = {
  * Header links. Each one points to a section id on the home page.
  * To add a section: add it to HomeView.vue and add a link here.
  */
-export const navigation = [
+export const navigation: NavItem[] = [
   { label: 'Projects', hash: '#projects' },
   { label: 'Skills', hash: '#skills' },
   { label: 'About', hash: '#about' },
