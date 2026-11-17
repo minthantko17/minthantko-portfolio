@@ -1,0 +1,289 @@
+@import 'tailwindcss';
+
+/* Dark mode is driven by a `.dark` class on <html> (see composables/useTheme.js). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Change the palette here and the whole site follows.
+   Light: ice white, cool gray, blue gray, slate, navy.
+------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --c-bg: #f4f7fa; /* ice white */
+  --c-surface: #ffffff;
+  --c-surface-2: #e8edf2; /* cool gray */
+  --c-line: #d5dce4;
+  --c-ink: #2b3745; /* slate, body text */
+  --c-heading: #14264a; /* navy */
+  --c-muted: #566679; /* blue gray */
+  --c-accent: #14264a;
+  --c-on-accent: #ffffff;
+  --c-accent-ink: #14264a;
+  --c-stripe: rgb(20 38 74 / 0.07);
+  --c-shadow: rgb(20 38 74 / 0.14);
+}
+
+.dark {
+  color-scheme: dark;
+  --c-bg: #0d1626;
+  --c-surface: #14213a;
+  --c-surface-2: #1b2a47;
+  --c-line: #2a3b5c;
+  --c-ink: #d5deea;
+  --c-heading: #f1f5fa;
+  --c-muted: #9aabc2;
+  --c-accent: #9dbbff;
+  --c-on-accent: #0d1626;
+  --c-accent-ink: #9dbbff;
+  --c-stripe: rgb(157 187 255 / 0.08);
+  --c-shadow: rgb(0 0 0 / 0.4);
+}
+
+/* Expose the tokens as Tailwind utilities: bg-surface, text-muted, border-line... */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-heading: var(--c-heading);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-on-accent: var(--c-on-accent);
+  --color-accent-ink: var(--c-accent-ink);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--c-line);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reusable component classes
+------------------------------------------------------------------- */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 font-semibold transition duration-200 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-primary {
+    @apply bg-accent text-on-accent hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply border border-line bg-surface text-heading hover:border-accent-ink;
+  }
+  .btn-icon {
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-heading transition duration-200 hover:border-accent-ink;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+  .card-hover {
+    @apply transition duration-200 hover:-translate-y-1 hover:border-accent-ink;
+  }
+  .card-hover:hover {
+    box-shadow: 0 14px 30px var(--c-shadow);
+  }
+
+  .chip {
+    @apply rounded-lg bg-surface-2 px-2.5 py-1 text-[13px] font-medium text-muted;
+  }
+
+  .link-quiet {
+    @apply text-muted transition-colors duration-200 hover:text-accent-ink;
+  }
+
+  /* Striped fill used for empty media slots. */
+  .stripes {
+    background-color: var(--c-surface-2);
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 14px,
+      var(--c-stripe) 14px 15px
+    );
+  }
+
+  .skip-link {
+    @apply fixed top-3 left-3 z-[70] -translate-y-20 rounded-xl bg-accent px-4 py-3 font-semibold text-on-accent transition-transform duration-200 focus:translate-y-0;
+  }
+
+  /* Thin horizontal scrollbar for media strips. */
+  .scroll-strip {
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-line) transparent;
+    scroll-snap-type: x proximity;
+  }
+  .scroll-strip > * {
+    scroll-snap-align: center;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion
+------------------------------------------------------------------- */
+
+/* Scroll reveal (directives/reveal.js adds these classes). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entrance animation; stagger with style="--d: 120ms". */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float {
+  animation: float 7s ease-in-out infinite;
+}
+
+/* Route change. */
+.page-enter-active {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Generic fade (media stage, buttons, menus). */
+.fade-enter-active,
+.fade-leave-active {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.pop-enter-active,
+.pop-leave-active {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.pop-enter-from,
+.pop-leave-to {
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+}
+
+/* Project grid filter. */
+.grid-move,
+.grid-enter-active {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.grid-enter-from {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* Fullscreen media viewer (native <dialog>). */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  background: transparent;
+  color: inherit;
+}
+.lightbox::backdrop {
+  background: rgb(6 12 24 / 0.92);
+}
+.lightbox[open] {
+  animation: lightbox-in 0.2s ease;
+}
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+/* Respect the visitor's reduced-motion setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
