@@ -113,6 +113,10 @@ export const projects: Project[] = [
     ],
     links: [
       {
+        label: "Source code (Frontend)",
+        href: "https://github.com/minthantko17/evenite-frontend",
+      },
+      {
         label: "Source code (Backend)",
         href: "https://github.com/minthantko17/evenite-backend",
       },
@@ -212,11 +216,11 @@ export const projects: Project[] = [
     links: [
       {
         label: "Source code (Frontend)",
-        href: "https://github.com/minthantko17/ir_food_project_frontend",
+        href: "https://github.com/minthantko17/ir_food_recommendation_and_search_frontend",
       },
       {
         label: "Source code (Backend)",
-        href: "https://github.com/minthantko17/ir_food_project_backend",
+        href: "https://github.com/minthantko17/ir_food_recommendation_and_search_backend",
       },
     ],
     media: placeholderMedia(),
@@ -302,19 +306,15 @@ export const projects: Project[] = [
     brief:
       "A community-driven news website where users post news, comment, and vote on whether each article is fake or not fake, to help reduce the spread of misinformation.",
     facts: [
-      { label: "Role", value: "Backend, DevOps" },
+      { label: "Role", value: "Backend (security, user management, file storage), DevOps" },
       { label: "Timeline", value: "Aug 2025 - Nov 2025" },
       { label: "Team", value: "Team of 3" },
       { label: "Status", value: "Completed" },
     ],
     links: [
       {
-        label: "Source code (Frontend)",
-        href: "https://github.com/minthantko17/project-01-the-anti-fake-news-system-red-hair",
-      },
-      {
-        label: "Source code (Backend)",
-        href: "https://github.com/minthantko17/the-social-anti-fake-news-system-phase-ii-red-hair-backend",
+        label: "Source code (backend)",
+        href: "https://github.com/minthantko17/community-anti-fake-news-backend",
       },
     ],
     media: placeholderMedia(),
@@ -325,19 +325,23 @@ export const projects: Project[] = [
     features: [
       {
         title: "News Posting and Voting",
-        text: "Members can post news, and readers vote whether an article is fake or not fake. The credibility status updates from the vote counts, and news can be searched by title, content or reporter.",
+        text: "Members post news stories, and readers weigh in with a fake or not-fake vote attached to a comment. A story is marked fake when fake votes outnumber not-fake votes, and not fake otherwise, including a tie. News can be searched, filtered and paginated.",
       },
       {
-        title: "Comments",
-        text: "Registered users can comment on any news article, with image attachments supported.",
+        title: "Comments with Evidence",
+        text: "Registered users comment on any story and can attach images as supporting evidence, uploaded to Supabase Storage.",
       },
       {
         title: "Role-based Access",
-        text: "Visitors, readers, members and admins each get different permissions. Admins can change user roles and soft-delete or restore news and comments.",
+        text: "Readers, members and admins each get different permissions. Admins can change user roles.",
       },
       {
-        title: "User Profiles and Management",
-        text: "Users register with JWT authentication, then edit their profile details and profile image.",
+        title: "Moderation with Soft Delete",
+        text: "Admins can soft-delete and restore news and comments. Public users and admins see different views, and a deleted comment's vote is removed from the count until it is restored.",
+      },
+      {
+        title: "User Profiles and Authentication",
+        text: "Registration and login use JWT access and refresh tokens, and users can edit their own profile.",
       },
     ],
     challenges: [
@@ -359,14 +363,26 @@ export const projects: Project[] = [
     title: "Bookstore Web Application",
     category: "Web",
     year: "2025",
-    summary: "",
-    tags: ["Figma", "EJS", "CSS", "Bootstrap", "AWS(EC2)", "Docker"],
+    summary:
+      "An online bookstore with a customer storefront and an admin back office.",
+    tags: ["Node.js", "Express", "EJS", "MySQL", "Docker", "Figma"],
     cover: "",
     stack: [
-      { group: "", items: ["Figma", "EJS", "CSS", "Bootstrap", "AWS(EC2)", "Docker", "MySQL", "Git", "GitHub"] },
+      { group: "Design", items: ["Figma"] },
+      { group: "Frontend", items: ["EJS", "CSS", "Bootstrap"] },
+      {
+        group: "Backend",
+        items: [
+          "Node.js",
+          "Express",
+          "MySQL",
+          "Multer",
+        ],
+      },
+      { group: "Tools and hosting", items: ["Docker", "AWS(EC2)", "Git", "GitHub"] },
     ],
     brief:
-      "[Three or four sentences: the problem, who it is for, and what the app does. Keep this short; the full story goes below.]",
+      "An online bookstore where customers browse and buy books, and admins manage the catalogue, categories and discounts from a back office.",
     facts: [
       { label: "Role", value: "UI, Frontend [Homepage, Product-Detail Page, Cart Page]" },
       { label: "Timeline", value: "Jan 2025 - Mar 2025" },
@@ -374,34 +390,50 @@ export const projects: Project[] = [
       { label: "Status", value: "Completed" },
     ],
     links: [
-      { label: "Live demo", href: "https://example.com" },
       {
         label: "Source code",
-        href: "https://github.com/WaiYanMoeLwin/term-project-section-702-ninja-turtles",
+        href: "https://github.com/minthantko17/ninja-turtle-bookstore",
+      },
+      {
+        label: "Demo video",
+        href: "https://www.youtube.com/watch?v=C2mFNdNEbUM",
       },
     ],
     media: placeholderMedia(),
     overview: [
-      "[Describe the problem this project solves and why you chose to build it.]",
-      "[Explain your approach: how you planned it, the main design decisions, and how the pieces fit together.]",
+      "A bookstore needs two sides: a storefront where customers find and buy books, and a back office where staff keep the catalogue up to date. This school team project (a team of four) builds both as one web application, with books available in softcover and hardcover and in new and used condition, plus discounts on selected titles.",
+      "The server is built with Node.js and Express, renders pages with EJS templates, and stores data in MySQL. Customer and admin logins use sessions stored in MySQL with bcrypt-hashed passwords, and Multer handles book cover uploads. The whole app, including the database, runs with Docker Compose. I designed the interface in Figma and built the homepage, product detail page and cart page. Checkout is a demonstration: no payment is processed and no order is recorded.",
     ],
     features: [
-      { title: "[Feature 1]", text: "[What it does for the user.]" },
-      { title: "[Feature 2]", text: "[What it does for the user.]" },
-      { title: "[Feature 3]", text: "[What it does for the user.]" },
+      {
+        title: "Browsing and Search",
+        text: "A home page and catalogue that can be browsed by category, searched, and sorted by name, price or publication date.",
+      },
+      {
+        title: "Book Details",
+        text: "Detail pages show softcover and hardcover editions with new and used prices, and discounted prices on selected books.",
+      },
+      {
+        title: "Cart and Checkout",
+        text: "A shopping cart with quantity control and item selection, and a checkout page, including a direct buy-now for a single book.",
+      },
+      {
+        title: "Accounts",
+        text: "Sign up, log in with email or username, edit your profile and change your password.",
+      },
+      {
+        title: "Admin Back Office",
+        text: "Admins create, edit and delete books with cover image upload, manage categories and discounts, and delete in bulk.",
+      },
     ],
     challenges: [
       {
-        title: "The hard part",
-        text: "[A specific problem you hit and how you solved it.]",
-      },
-      {
-        title: "What I would do next",
-        text: "[What you learned and what you would improve.]",
+        title: "My first full team workflow",
+        text: "This was the first time I went through the whole workflow with a team, from design to writing code to deployment. The hard part was working together: splitting the pages among four people, keeping the design and code consistent, and combining everyone's work into one application that could be run and deployed.",
       },
     ],
     results: [
-      "[What came out of it: users, grades, performance numbers, awards or feedback. Only include what you can back up.]",
+      "Delivered a working bookstore web application with a customer storefront and an admin back office, plus a demo video and a project report. Learned how a team takes a project from design through code to deployment.",
     ],
   },
   {
@@ -486,7 +518,7 @@ export const projects: Project[] = [
       { group: "Tools", items: ["Maven", "Git", "GitHub"] },
     ],
     brief:
-      "A JavaFX desktop app that detects edges in a batch of images using algorithms such as Canny, Sobel and Laplacian, and also crops images, with a concurret progress for each image.",
+      "A JavaFX desktop app that detects edges in a batch of images using algorithms such as Canny, Sobel and Laplacian, and also crops images, with a progress bar for each image, processed concurrently.",
     facts: [
       { label: "Role", value: "Team Lead and Developer" },
       { label: "Timeline", value: "Sep 2024 - Oct 2024" },
@@ -501,13 +533,13 @@ export const projects: Project[] = [
     ],
     media: placeholderMedia(),
     overview: [
-      "Edge detection turns a photo into an outline of its shapes, but running it on one image at a time is slow when you have a whole set of them. This desktop app takes a batch of images, applies an edge detection algorithm with a threshold the user can adjust, previews the result, and saves the output to a chosen folder. It also includes a batch cropping tool.",
+      "Edge detection turns a photo into an outline of its shapes, but running it on one image at a time is slow when you have a whole set of them. This desktop app takes a batch of images, applies an edge detection algorithm (with an adjustable threshold for Sobel), previews the result, and saves the output to a chosen folder. It also includes a batch cropping tool.",
       "The edge detection algorithms (Canny, Sobel, Laplacian and others) are based on existing implementations, which I studied, modified and tuned to get cleaner results. Each image is processed as its own JavaFX Task on a fixed thread pool of up to five threads, so the interface stays responsive and every image shows its own progress bar. A CountDownLatch tells the app when all tasks have finished.",
     ],
     features: [
       {
         title: "Edge Detection",
-        text: "Detect edges with Canny, Sobel and Laplacian algorithms, with an adjustable threshold slider and a preview of the result.",
+        text: "Detect edges with Canny, Sobel and Laplacian algorithms, with selectable settings, an adjustable threshold slider for Sobel, and a preview of the result.",
       },
       {
         title: "Concurrent Processing",
