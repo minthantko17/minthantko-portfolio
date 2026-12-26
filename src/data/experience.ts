@@ -12,7 +12,7 @@ export const timeline: TimelineEntry[] = [
     description: 'Studying software engineering with a focus on full-stack development, DevOps, Testing, algorithms, and data structures.',
   },
   {
-    period: 'November 2027 - March 2027',
+    period: 'November 2026 - March 2027',
     title: 'Backend Developer - Internship',
     organisation: 'Botnoi Company',
     description: 'Worked on backend development tasks, including API implementation, database management, testing using modern backend technologies.',
