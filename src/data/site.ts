@@ -20,7 +20,7 @@ export const site = {
     and building scalable backend applications.',
 
   /** Leave empty to show the placeholder box. */
-  photo: '',
+  photo: '/media/me/minthantko_1.jpg',
   /** For example '/media/your-name-cv.pdf'. Leave empty to hide the button. */
   cvUrl: '',
 

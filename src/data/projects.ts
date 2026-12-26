@@ -156,7 +156,7 @@ export const projects: Project[] = [
         Also support 'Auto-fill' fields linked to user profile data.",
       },
       {
-        title: "Discussion Rooms [Chat Rooms]",
+        title: "Discussion Rooms (Chat Rooms)",
         text: "Provides dedicated chat rooms for each event, enabling real-time discussions \
         and interactions among organizer and registered participants.",
       },
@@ -256,11 +256,11 @@ export const projects: Project[] = [
       },
       {
         title: "Recommendation",
-        text: "Recommends recipes based on a user's bookmarks, using LDA topic vectors to find recipes with similar topics.",
+        text: "Recommends recipes based on a user's bookmarks, using LDA topic vectors to find recipes with similar topics. It also suggests recipes for each folder, and shows highly rated recipes to users with no bookmarks yet.",
       },
       {
         title: "Bookmarking",
-        text: "Registered users can bookmark recipes and organize them into folders.",
+        text: "Registered users can bookmark recipes with a rating and organize them into folders.",
       },
       {
         title: "User Accounts",
@@ -294,7 +294,7 @@ export const projects: Project[] = [
       "Docker",
       "AWS(EC2)",
     ],
-    cover: "",
+    cover: "/media/projects/anti_fake_news/home_page.png",
     stack: [
       {
         group: "Frontend",
@@ -334,11 +334,29 @@ export const projects: Project[] = [
     ],
     links: [
       {
+        label: "Source code (frontend)",
+        href: "https://github.com/minthantko17/project-01-the-anti-fake-news-system-red-hair",
+      },
+      {
         label: "Source code (backend)",
         href: "https://github.com/minthantko17/community-anti-fake-news-backend",
       },
     ],
-    media: placeholderMedia(),
+    media: [
+      {
+        type: "image",
+        src: "/media/projects/anti_fake_news/home_page.png",
+        label: "Home page",
+        alt: "Red Hair home page listing news with their fake or not fake status",
+        orientation: "landscape",
+      },
+      {
+        type: "video",
+        src: "https://youtu.be/h7oBaJi2CB4",
+        label: "Demo video",
+        orientation: "landscape",
+      },
+    ],
     overview: [
       "Misinformation spreads quickly because it is hard to tell whether a story can be trusted. Red Hair is a course project (Component-Based Software Development) that lets a community judge news together: readers vote on whether an article is fake or not fake and discuss it in comments, and each article's credibility status updates from the votes.",
       "The system is split into a Vue 3 and TypeScript frontend and a Spring Boot REST API. The backend uses Spring Security with JWT (including token refresh) for role-based access, Spring Data JPA with MySQL for storage, and MapStruct for mapping entities to DTOs. I worked on the backend and DevOps: the API is packaged as a Docker image and deployed with Docker Compose on AWS EC2 through a GitHub Actions workflow, and the frontend was also deployed on Vercel. The live deployments have since been taken down to avoid hosting costs.",
@@ -405,7 +423,7 @@ export const projects: Project[] = [
     brief:
       "An online bookstore where customers browse and buy books, and admins manage the catalogue, categories and discounts from a back office.",
     facts: [
-      { label: "Role", value: "UI, Frontend [Homepage, Product-Detail Page, Cart Page]" },
+      { label: "Role", value: "UI, Frontend (Homepage, Product-Detail Page, Cart Page)" },
       { label: "Timeline", value: "Jan 2025 - Mar 2025" },
       { label: "Team", value: "Team of 4" },
       { label: "Status", value: "Completed" },
@@ -495,14 +513,14 @@ export const projects: Project[] = [
       },
     ],
     media: [
-      { type: "video", src: "https://youtu.be/-m2tAZKJDnE", label: "Gameplay demo", orientation: "landscape" },
       { type: "video", src: "https://youtu.be/Y-QtBWGk9DI", label: "Promo video", orientation: "landscape" },
+      { type: "video", src: "https://youtu.be/-m2tAZKJDnE", label: "Gameplay demo", orientation: "landscape" },
+      { type: "image", src: "/media/projects/asteroid_game/asteroids_how_to_play.png", label: "How to play", alt: "How to play and controls screen", orientation: "landscape" },
       { type: "image", src: "/media/projects/asteroid_game/ship_selection.png", label: "Ship selection", alt: "Choosing between the red and blue ship", orientation: "landscape" },
       { type: "image", src: "/media/projects/asteroid_game/red_ship.png", label: "Red ship", alt: "Red ship with the radial burst ability", orientation: "landscape" },
       { type: "image", src: "/media/projects/asteroid_game/blue_ship.jpg", label: "Blue ship", alt: "Blue ship with the time freeze ability", orientation: "landscape" },
       { type: "image", src: "/media/projects/asteroid_game/boss_fight.jpg", label: "Boss fight", alt: "Fighting the boss", orientation: "landscape" },
       { type: "image", src: "/media/projects/asteroid_game/victory.jpg", label: "Victory", alt: "Victory screen", orientation: "landscape" },
-      { type: "image", src: "/media/projects/asteroid_game/asteroids_how_to_play.png", label: "How to play", alt: "How to play and controls screen", orientation: "landscape" },
     ],
     overview: [
       "A desktop arcade shooter inspired by the classic Asteroids Game. The player flies a ship with the keyboard, aims with the mouse, and fights through waves of asteroids, enemy ships and a boss while building up a score.",
@@ -511,19 +529,15 @@ export const projects: Project[] = [
     features: [
       {
         title: "Two Playable Ships",
-        text: "A red ship whose special ability fires a radial burst, and a blue ship whose special ability freezes time and stops enemy movement. Specials need a full energy bar.",
+        text: "A red ship whose Splitshot special ability fires three bursts of bullets in every direction, and a blue ship whose Slowdown special ability slows enemies, asteroids and lasers for 3 seconds. Specials are powered by Special Energy, which kills charge up.",
       },
       {
         title: "Varied Enemies",
-        text: "Asteroids that split into smaller ones when shot, a ship that chases the player, a ship that flies straight and fires lasers at the player's position, and a boss.",
+        text: "Large asteroids that break into smaller, faster ones, Chaser ships that hunt the player, Gunships that patrol and fire lasers at the player's position, and a boss that fires a fan of lasers and takes 50 hits to defeat.",
       },
       {
         title: "Full Game Flow",
-        text: "Main menu, ship and loadout selection, gameplay and game-over screens, with score tracking.",
-      },
-      {
-        title: "Sprite Animation and Custom Cursor",
-        text: "A sprite animation system and a custom mouse reticle for aiming.",
+        text: "Main menu, how-to-play guide, ship selection, gameplay and game-over screens, with score tracking and three spare lives.",
       },
     ],
     challenges: [
@@ -548,7 +562,7 @@ export const projects: Project[] = [
     summary:
       "A JavaFX desktop app that crops images and detects their edges in batches.",
     tags: ["Java", "JavaFX", "Image Processing", "Maven"],
-    cover: "",
+    cover: "/media/projects/image_edge_detection_cropping/edge_detect_anya.png",
     stack: [
       { group: "Language and UI", items: ["Java", "JavaFX"] },
       {
@@ -568,36 +582,33 @@ export const projects: Project[] = [
     links: [
       {
         label: "Source code",
-        href: "https://github.com/minthantko17/CMU_AdvancedProgrammingProject_1",
+        href: "https://github.com/minthantko17/image-edge-detection-and-cropping",
       },
     ],
-    media: placeholderMedia(),
+    media: [
+      { type: "image", src: "/media/projects/image_edge_detection_cropping/edge_detect_anya.png", label: "Sobel edge detection", alt: "Sobel edge detection on an anime character, with an adjustable threshold slider and a batch progress list", orientation: "landscape" },
+      { type: "image", src: "/media/projects/image_edge_detection_cropping/edge_detect_ichigo.png", label: "Sobel, higher threshold", alt: "Sobel edge detection with a different threshold value", orientation: "landscape" },
+      { type: "image", src: "/media/projects/image_edge_detection_cropping/edge_detect_shinchan.png", label: "Laplacian edge detection", alt: "Laplacian edge detection with a 3x3 or 5x5 kernel choice", orientation: "landscape" },
+      { type: "image", src: "/media/projects/image_edge_detection_cropping/crop_bleach.png", label: "Image cropping", alt: "Cropping a selected area with aspect ratio presets", orientation: "landscape" },
+    ],
     overview: [
       "Edge detection turns a photo into an outline of its shapes, but running it on one image at a time is slow when you have a whole set of them. This desktop app takes a batch of images, applies an edge detection algorithm (with an adjustable threshold for Sobel), previews the result, and saves the output to a chosen folder. It also includes a batch cropping tool.",
-      "The edge detection algorithms (Canny, Sobel, Laplacian and others) are based on existing implementations, which I studied, modified and tuned to get cleaner results. Each image is processed as its own JavaFX Task on a fixed thread pool of up to five threads, so the interface stays responsive and every image shows its own progress bar. A CountDownLatch tells the app when all tasks have finished.",
+      "The Canny, Sobel and Laplacian detectors are based on open-source code by Jason Altschuler, which I adjusted to fit this app and tuned to get cleaner results. Each image is processed as its own JavaFX Task on a fixed thread pool of up to five threads, so the interface stays responsive and every image shows its own progress bar. A CountDownLatch tells the app when all tasks have finished.",
     ],
     features: [
       {
         title: "Edge Detection",
-        text: "Detect edges with Canny, Sobel and Laplacian algorithms, with selectable settings, an adjustable threshold slider for Sobel, and a preview of the result.",
-      },
-      {
-        title: "Concurrent Processing",
-        text: "Images are processed in parallel on a thread pool with per-image progress bars, so large batches finish faster and the interface stays responsive.",
+        text: "Detect edges with Canny, Sobel and Laplacian algorithms. Canny offers several output styles (strong and weak edges, plain, or edges in the original colours), Sobel has an adjustable threshold slider, and Laplacian a choice of 3×3 or 5×5 kernel. Results are previewed before saving.",
       },
       {
         title: "Batch Image Cropping",
-        text: "Load several images, adjust a crop rectangle on a preview, and crop them together.",
-      },
-      {
-        title: "Batch Input and Output",
-        text: "Process a whole set of images at once and save the results to a folder you choose.",
+        text: "Load several images, drag a crop rectangle on a preview (free or locked to 1:1, 3:2, 2:3, 16:9 or 9:16), and crop them together.",
       },
     ],
     challenges: [
       {
         title: "Understanding and tuning the algorithms",
-        text: "The edge detection algorithms came from existing code, so I first had to understand how each one works (for example, the gradients, kernels and thresholds behind Canny and Sobel). Then I modified them and adjusted their values, such as thresholds, over many trials to get better edge results.",
+        text: "The edge detection algorithms came from existing open-source code, so I first had to understand how each one works (for example, the gradients, kernels and thresholds behind Canny and Sobel). Then I modified them and adjusted their values, such as thresholds, over many trials to get better edge results.",
       },
       {
         title: "Concurrent processing",
