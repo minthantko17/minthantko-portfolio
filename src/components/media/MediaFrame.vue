@@ -11,7 +11,7 @@
  */
 import { computed } from 'vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
-import { asset } from '@/utils/asset'
+import { asset, youtubeId } from '@/utils/asset'
 import type { MediaItem } from '@/types'
 
 const props = withDefaults(
@@ -23,7 +23,11 @@ const props = withDefaults(
 )
 
 const src = computed(() => asset(props.item.src))
-const poster = computed(() => asset(props.item.poster))
+const ytId = computed(() => (props.item.type === 'video' ? youtubeId(props.item.src) : ''))
+const poster = computed(() =>
+  asset(props.item.poster) ||
+  (ytId.value ? `https://i.ytimg.com/vi/${ytId.value}/hqdefault.jpg` : ''),
+)
 const isVideo = computed(() => props.item.type === 'video')
 const isStage = computed(() => props.variant === 'stage')
 const isPortrait = computed(() => props.item.orientation === 'portrait')
@@ -32,9 +36,21 @@ const alt = computed(() => props.item.alt || label.value)
 </script>
 
 <template>
+  <!-- YouTube video, embedded on the stage -->
+  <iframe
+    v-if="ytId && isStage"
+    :key="ytId"
+    :src="`https://www.youtube-nocookie.com/embed/${ytId}?rel=0`"
+    :title="alt"
+    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"
+    class="h-full w-full border-0 bg-black"
+  ></iframe>
+
   <!-- Video, playable on the stage -->
   <video
-    v-if="isVideo && src && isStage"
+    v-else-if="isVideo && src && isStage"
     :key="src"
     :src="src"
     :poster="poster || undefined"

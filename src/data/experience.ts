@@ -6,21 +6,15 @@ import type { TimelineEntry } from '@/types'
  */
 export const timeline: TimelineEntry[] = [
   {
-    period: '[Mon YYYY] - [Mon YYYY]',
-    title: '[Degree, e.g. B.Sc. in Computer Science]',
-    organisation: '[University name]',
-    description: '[Relevant coursework, GPA if strong, thesis or capstone topic.]',
+    period: ' June 2023 - March 2027 (expected graduate)',
+    title: 'B.Sc. in Software Engineering',
+    organisation: 'Chiang Mai University',
+    description: 'Studying software engineering with a focus on full-stack development, DevOps, Testing, algorithms, and data structures.',
   },
   {
-    period: '[Mon YYYY] - [Mon YYYY]',
-    title: '[Internship role]',
-    organisation: '[Company name]',
-    description: '[What you built or improved, the tech you used, and the result.]',
-  },
-  {
-    period: '[Mon YYYY]',
-    title: '[Hackathon, open-source contribution or award]',
-    organisation: '[Event or project name]',
-    description: '[One or two lines on what you did and what you achieved.]',
+    period: 'November 2026 - March 2027',
+    title: 'Backend Developer - Internship',
+    organisation: 'Botnoi Company',
+    description: 'Worked on backend development tasks, including API implementation, database management, testing using modern backend technologies.',
   },
 ]

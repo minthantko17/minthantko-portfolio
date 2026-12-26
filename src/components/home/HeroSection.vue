@@ -6,8 +6,8 @@ import { asset } from '@/utils/asset'
 </script>
 
 <template>
-  <section class="container-page flex flex-wrap items-center gap-12 pt-14 pb-20 sm:pt-20 sm:pb-24">
-    <div class="flex min-w-0 flex-[1_1_440px] flex-col items-start gap-6">
+  <section class="container-page grid items-center gap-12 pt-14 pb-20 sm:pt-20 sm:pb-24 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_360px]">
+    <div class="flex min-w-0 flex-col items-start gap-6">
       <p
         class="rise inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-sm text-muted"
       >
@@ -24,6 +24,12 @@ import { asset } from '@/utils/asset'
       >
         {{ site.headline }}
       </h1>
+      <h3
+        class="rise font-display text-[clamp(1.2rem,2.5vw,1.8rem)] leading-[1.4] font-medium tracking-normal text-balance text-heading/80"
+        style="--d: 160ms"
+      >
+        {{ site.subheadline }}
+      </h3>
 
       <p class="rise max-w-xl text-lg leading-relaxed text-pretty" style="--d: 160ms">
         {{ site.intro }}
@@ -34,9 +40,15 @@ import { asset } from '@/utils/asset'
           View projects
           <AppIcon name="arrow-right" :size="18" class="transition-transform duration-200 group-hover:translate-x-1" />
         </RouterLink>
-        <a v-if="site.cvUrl" :href="asset(site.cvUrl)" download class="btn btn-secondary">
-          Download CV
-          <AppIcon name="download" :size="18" />
+        <a
+          v-if="site.resumeUrl"
+          :href="asset(site.resumeUrl)"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary"
+        >
+          View Resume
+          <AppIcon name="arrow-up-right" :size="18" />
         </a>
         <RouterLink v-else :to="{ path: '/', hash: '#contact' }" class="btn btn-secondary">
           Get in touch
@@ -62,7 +74,7 @@ import { asset } from '@/utils/asset'
       </ul>
     </div>
 
-    <div class="rise mx-auto w-full max-w-[360px] min-w-0 flex-[0_1_360px]" style="--d: 200ms">
+    <div class="rise order-first mx-auto w-full max-w-[360px] min-w-0 md:order-none" style="--d: 200ms">
       <div class="float aspect-[4/4.6] overflow-hidden rounded-[28px] border border-line">
         <img
           v-if="site.photo"

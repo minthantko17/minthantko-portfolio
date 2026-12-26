@@ -41,7 +41,7 @@ export interface Project {
   features: { title: string; text: string }[]
   stack: { group: string; items: string[] }[]
   challenges: { title: string; text: string }[]
-  results: string[]
+  results?: string[]
 }
 
 export interface Certificate {

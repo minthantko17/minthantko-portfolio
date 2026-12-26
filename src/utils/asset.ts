@@ -11,3 +11,15 @@ export function asset(path?: string | null): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '')
   return `${base}/${path.replace(/^\//, '')}`
 }
+
+/**
+ * Extract the video ID from a YouTube link (watch, youtu.be, embed or shorts).
+ * Returns '' when the value is not a YouTube link.
+ */
+export function youtubeId(url?: string | null): string {
+  if (!url) return ''
+  const match = url.match(
+    /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/,
+  )
+  return match ? match[1] : ''
+}
