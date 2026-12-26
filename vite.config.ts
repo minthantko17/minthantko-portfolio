@@ -4,7 +4,7 @@ import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: process.env.GITHUB_ACTIONS ? '/minthantko-portfolio/' : '/',
+  base: `${(process.env.BASE_PATH ?? '').replace(/\/+$/, '')}/`,
   plugins: [vue(), tailwindcss()],
   resolve: {
     alias: {
