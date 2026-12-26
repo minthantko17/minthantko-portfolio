@@ -1,4 +1,4 @@
-import type { MediaItem, Project } from '@/types'
+import type { MediaItem, Project } from "@/types";
 
 /**
  * Your projects. Add a project by copying one object and changing its values;
@@ -11,109 +11,604 @@ import type { MediaItem, Project } from '@/types'
 
 /** Placeholder media set, mixing portrait and landscape slots. */
 const placeholderMedia = (): MediaItem[] => [
-  { type: 'image', src: '', label: 'Poster', orientation: 'portrait' },
-  { type: 'video', src: '', label: 'Demo video', orientation: 'landscape' },
-  { type: 'image', src: '', label: 'Screenshot 1', orientation: 'landscape' },
-  { type: 'image', src: '', label: 'Screenshot 2', orientation: 'portrait' },
-  { type: 'image', src: '', label: 'Screenshot 3', orientation: 'landscape' },
-  { type: 'image', src: '', label: 'Screenshot 4', orientation: 'portrait' },
-]
+  { type: "image", src: "", label: "Poster", orientation: "portrait" },
+  { type: "video", src: "", label: "Demo video", orientation: "landscape" },
+  { type: "image", src: "", label: "Screenshot 1", orientation: "landscape" },
+  { type: "image", src: "", label: "Screenshot 2", orientation: "portrait" },
+  { type: "image", src: "", label: "Screenshot 3", orientation: "landscape" },
+  { type: "image", src: "", label: "Screenshot 4", orientation: "portrait" },
+];
 
 /** Placeholder long-form content, shared by the sample projects. */
-const placeholderDetails = (): Omit<Project, 'slug' | 'title' | 'category' | 'year' | 'summary' | 'tags' | 'cover' | 'stack'> => ({
+const placeholderDetails = (): Omit<
+  Project,
+  | "slug"
+  | "title"
+  | "category"
+  | "year"
+  | "summary"
+  | "tags"
+  | "cover"
+  | "stack"
+> => ({
   brief:
-    '[Three or four sentences: the problem, who it is for, and what the app does. Keep this short; the full story goes below.]',
+    "[Three or four sentences: the problem, who it is for, and what the app does. Keep this short; the full story goes below.]",
   facts: [
-    { label: 'Role', value: '[Your role]' },
-    { label: 'Timeline', value: '[Mon YYYY - Mon YYYY]' },
-    { label: 'Team', value: '[Solo / team of N]' },
-    { label: 'Status', value: '[Live / in progress]' },
+    { label: "Role", value: "[Your role]" },
+    { label: "Timeline", value: "[Mon YYYY - Mon YYYY]" },
+    { label: "Team", value: "[Solo / team of N]" },
+    { label: "Status", value: "[Live / in progress]" },
   ],
   links: [
-    { label: 'Live demo', href: 'https://example.com' },
-    { label: 'Source code', href: 'https://github.com/your-username/your-repo' },
+    { label: "Live demo", href: "https://example.com" },
+    {
+      label: "Source code",
+      href: "https://github.com/your-username/your-repo",
+    },
   ],
   media: placeholderMedia(),
   overview: [
-    '[Describe the problem this project solves and why you chose to build it.]',
-    '[Explain your approach: how you planned it, the main design decisions, and how the pieces fit together.]',
+    "[Describe the problem this project solves and why you chose to build it.]",
+    "[Explain your approach: how you planned it, the main design decisions, and how the pieces fit together.]",
   ],
   features: [
-    { title: '[Feature 1]', text: '[What it does for the user.]' },
-    { title: '[Feature 2]', text: '[What it does for the user.]' },
-    { title: '[Feature 3]', text: '[What it does for the user.]' },
+    { title: "[Feature 1]", text: "[What it does for the user.]" },
+    { title: "[Feature 2]", text: "[What it does for the user.]" },
+    { title: "[Feature 3]", text: "[What it does for the user.]" },
   ],
   challenges: [
-    { title: 'The hard part', text: '[A specific problem you hit and how you solved it.]' },
-    { title: 'What I would do next', text: '[What you learned and what you would improve.]' },
+    {
+      title: "The hard part",
+      text: "[A specific problem you hit and how you solved it.]",
+    },
+    {
+      title: "What I would do next",
+      text: "[What you learned and what you would improve.]",
+    },
   ],
   results: [
-    '[What came out of it: users, grades, performance numbers, awards or feedback. Only include what you can back up.]',
+    "[What came out of it: users, grades, performance numbers, awards or feedback. Only include what you can back up.]",
   ],
-})
+});
 
 export const projects: Project[] = [
   {
-    slug: 'project-one',
-    title: '[Project name 1]',
-    category: 'Web',
-    year: '[YEAR]',
-    summary: '[One sentence: what it does and who it is for.]',
-    tags: ['Vue', 'TypeScript', 'Node.js'],
-    cover: '',
-    stack: [
-      { group: 'Frontend', items: ['Vue', 'TypeScript', 'Tailwind CSS'] },
-      { group: 'Backend', items: ['Node.js', 'Express', 'PostgreSQL'] },
-      { group: 'Tools and hosting', items: ['Git', 'Docker', 'Vercel'] },
+    slug: "evenite",
+    title: "Evenite: Centralized Event Platform",
+    category: "Web",
+    year: "2026",
+    summary: "A centralized event platform designed for universities.",
+    tags: [
+      "Vue",
+      "Vite",
+      "TypeScript",
+      "NestJS",
+      "Docker",
+      "Vercel",
+      "AWS(EC2)",
     ],
-    ...placeholderDetails(),
+    cover: "",
+    stack: [
+      {
+        group: "Frontend",
+        items: ["Vue", "Vite", "TypeScript", "Tailwind CSS"],
+      },
+      {
+        group: "Backend",
+        items: ["NestJs", "TypeScript", "Prisma", "PostgreSQL", "Jest", "SocketIO"],
+      },
+      {
+        group: "Tools and hosting",
+        items: ["Git", "Docker", "Vercel", "AWS(EC2)", "Supabase", "Resend"],
+      },
+    ],
+    brief:
+      "Centralized Event Platform for universities, where students and organizers \
+      can connect and manage events efficiently, with the ability to discover, register, chat, check-in, and view analytics.",
+    facts: [
+      { label: "Role", value: "Backend, DevOps, Testing" },
+      { label: "Timeline", value: "April 2026 - October 2026" },
+      { label: "Team", value: "Team of 2 students" },
+      { label: "Status", value: "Completed" },
+    ],
+    links: [
+      {
+        label: "Source code (Backend)",
+        href: "https://github.com/minthantko17/evenite-backend",
+      },
+    ],
+    media: placeholderMedia(),
+    overview: [
+      "Joining a university event usually means juggling scattered tools: finding it on Facebook or in a chat, registering through a Google Form, signing in by hand at the door, creating a LINE group for event communication, and doing any analytics separately afterwards. Most event apps also target the general public, not a university community. Evenite brings all of this into one platform built for universities, where organizers can create events, collect registrations, check people in, chat with participants and see analytics in one place.",
+      "The project followed the full software development life cycle, from requirements and documentation through design, implementation and testing to deployment. The frontend is built with Vue, Vite and TypeScript, and the NestJS backend uses Prisma with PostgreSQL, Socket.IO for real-time chat, and AI API calls for event creation. I worked on the backend, DevOps and testing, and deployed it with Docker on AWS EC2 and Vercel. The live deployment has since been taken down.",
+    ],
+    features: [
+      {
+        title: "AI-assisted Event Creation",
+        text: "Enables event organizers to generate structured, bilingual event details \
+        from a text prompt or image. \
+        It also support manual event creation along with translation capabilities.",
+      },
+      {
+        title: "Customizable Form Builder",
+        text: "Allows organizers to build custom registration and feedback forms for their events \
+        with flexible field types (Text, Number, Date, Choices, Checkboxes, etc.).\
+        Also support 'Auto-fill' fields linked to user profile data.",
+      },
+      {
+        title: "Discussion Rooms [Chat Rooms]",
+        text: "Provides dedicated chat rooms for each event, enabling real-time discussions \
+        and interactions among organizer and registered participants.",
+      },
+      {
+        title: "Integrated Event Registration and Digital Ticketing",
+        text: "Provides a seamless event registration process by reducing manual steps \
+        and generates digital tickets for attendees.",
+      },
+      {
+        title: "Attendance Analytics",
+        text: "Real-time attendance tracking and analytics for event organizers, \
+        including registration and check-in timelines, summaries of form responses",
+      },
+    ],
+    challenges: [
+      {
+        title: "Full SDLC and documentation",
+        text: "Following the whole life cycle meant writing the requirements, design and test documentation as well as the code, and keeping all of it consistent as the project changed. It was a lot of work beyond programming, and it taught me how much planning and written records shape the final result.",
+      },
+      {
+        title: "Verification emails that never arrived",
+        text: "Registration sends a confirmation email. At first it contained a direct verify link, but university email systems blocked emails with links: they arrived slowly at first and later not at all, even though the email service reported them as sent. I fixed it by removing the embedded link and sending a verification code that users type in manually.",
+      },
+      {
+        title: "What I would do next",
+        text: "Implement Notification feature for real-time updates to users.",
+      },
+    ],
+    results: [
+      "Experienced a full SDLC, from documentation and requirements to testing and deployment. Learned NestJS, and learned how to use AI through API calls in a real feature.",
+    ],
+  },
+
+  {
+    slug: "food-search",
+    title: "Food Recipe Search & Recommendation System",
+    category: "Web",
+    year: "2026",
+    summary: "Searching, recommending and bookmarking food recipes.",
+    tags: [
+      "Information Retrieval",
+      "BM25",
+      "LDA",
+      "Vue",
+      "TypeScript",
+      "Python",
+      "Flask",
+    ],
+    cover: "",
+    stack: [
+      {
+        group: "Frontend",
+        items: ["Vue", "Vite", "TypeScript", "Pinia", "Tailwind CSS"],
+      },
+      {
+        group: "Backend",
+        items: ["Python", "Flask", "SQLite", "JWT", "pytest"],
+      },
+      {
+        group: "Information retrieval",
+        items: ["BM25", "TF-IDF", "LDA (scikit-learn)", "NLTK", "pandas"],
+      },
+      { group: "Tools", items: ["Git", "GitHub"] },
+    ],
+    brief:
+      "Information Retrieval focused application for searching, recommending and bookmarking food recipes from a 522k recipe dataset.",
+    facts: [
+      { label: "Role", value: "Fullstack" },
+      { label: "Timeline", value: "Mar 2026" },
+      { label: "Team", value: "Solo" },
+      { label: "Status", value: "Completed" },
+    ],
+    links: [
+      {
+        label: "Source code (Frontend)",
+        href: "https://github.com/minthantko17/ir_food_project_frontend",
+      },
+      {
+        label: "Source code (Backend)",
+        href: "https://github.com/minthantko17/ir_food_project_backend",
+      },
+    ],
+    media: placeholderMedia(),
+    overview: [
+      "Recipe sites are easy to browse but hard to search well: a single typo or an unfamiliar dish name often returns nothing useful. I built this project to explore how classic Information Retrieval techniques can make searching a large recipe collection (522k recipes) fast and forgiving, and how bookmarks can drive personalised suggestions.",
+      "The backend is a Flask API. Recipes are cleaned and indexed offline with a BM25 ranking model, and a spell checker built from the dataset's own vocabulary corrects queries before they are stemmed and searched. For recommendations, an LDA topic model (50 topics) turns each recipe into a topic vector, so the system can suggest recipes similar to the ones a user has bookmarked. User accounts, bookmarks and folders are stored in SQLite and protected with JWT authentication. The Vue 3 frontend, built with TypeScript, Pinia and Tailwind CSS, handles search, bookmarking, folders and recommendations.",
+    ],
+    features: [
+      {
+        title: "Search",
+        text: "Ranked recipe search over a 522k recipe dataset using a BM25 index, with spell checking for misspelled queries.",
+      },
+      {
+        title: "Recommendation",
+        text: "Recommends recipes based on a user's bookmarks, using LDA topic vectors to find recipes with similar topics.",
+      },
+      {
+        title: "Bookmarking",
+        text: "Registered users can bookmark recipes and organize them into folders.",
+      },
+      {
+        title: "User Accounts",
+        text: "Register and log in with hashed passwords (bcrypt) and JWT-based authentication.",
+      },
+    ],
+    challenges: [
+      {
+        title: "Misspelled words",
+        text: "Users often mistype ingredients and dish names (for example \"chiken\" instead of \"chicken\"), and BM25 only matches exact terms, so a typo could return nothing useful. I built a spell checker from the recipe dataset's own vocabulary, using word frequencies to pick the most likely correction among candidates within edit distance 1, then 2. It runs on the raw words before stemming, because stemmed words are not real words. The search then runs on the corrected query automatically.",
+      },
+      {
+        title: "Words the dictionary does not know",
+        text: "Auto-correction creates a new problem: a valid word that is not in the vocabulary, such as a dish name like \"sushi\", looks like a typo and can be \"corrected\" into an unrelated word. To handle both cases, search offers two modes. By default it corrects the query and shows a banner with the correction. A \"Search instead for\" link then re-runs the original query with correction skipped (an exact search), so users always have a way back to what they actually typed.",
+      },
+    ],
   },
   {
-    slug: 'project-two',
-    title: '[Project name 2]',
-    category: 'Mobile',
-    year: '[YEAR]',
-    summary: '[One sentence: what it does and who it is for.]',
-    tags: ['Flutter', 'Firebase'],
-    cover: '',
-    stack: [
-      { group: 'App', items: ['Flutter', 'Dart'] },
-      { group: 'Backend', items: ['Firebase Auth', 'Firestore'] },
-      { group: 'Tools', items: ['Git', 'Figma'] },
+    slug: "redhair",
+    title: "Redhair: Community based Anti-Fake News",
+    category: "Web",
+    year: "2025",
+    summary:
+      "News website where users can post news and vote on its authenticity.",
+    tags: [
+      "Vue",
+      "TypeScript",
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "Docker",
+      "AWS(EC2)",
     ],
-    ...placeholderDetails(),
+    cover: "",
+    stack: [
+      {
+        group: "Frontend",
+        items: ["Vue", "Vite", "TypeScript", "Tailwind CSS"],
+      },
+      {
+        group: "Backend",
+        items: [
+          "Java",
+          "Spring Boot",
+          "Spring Security",
+          "Spring Data JPA",
+          "MySQL",
+          "JWT",
+        ],
+      },
+      {
+        group: "Tools and hosting",
+        items: [
+          "Git",
+          "GitHub",
+          "GitHub Actions",
+          "Docker",
+          "AWS(EC2)",
+          "Vercel",
+          "Supabase",
+        ],
+      },
+    ],
+    brief:
+      "A community-driven news website where users post news, comment, and vote on whether each article is fake or not fake, to help reduce the spread of misinformation.",
+    facts: [
+      { label: "Role", value: "Backend, DevOps" },
+      { label: "Timeline", value: "Aug 2025 - Nov 2025" },
+      { label: "Team", value: "Team of 3" },
+      { label: "Status", value: "Completed" },
+    ],
+    links: [
+      {
+        label: "Source code (Frontend)",
+        href: "https://github.com/minthantko17/project-01-the-anti-fake-news-system-red-hair",
+      },
+      {
+        label: "Source code (Backend)",
+        href: "https://github.com/minthantko17/the-social-anti-fake-news-system-phase-ii-red-hair-backend",
+      },
+    ],
+    media: placeholderMedia(),
+    overview: [
+      "Misinformation spreads quickly because it is hard to tell whether a story can be trusted. Red Hair is a course project (Component-Based Software Development) that lets a community judge news together: readers vote on whether an article is fake or not fake and discuss it in comments, and each article's credibility status updates from the votes.",
+      "The system is split into a Vue 3 and TypeScript frontend and a Spring Boot REST API. The backend uses Spring Security with JWT (including token refresh) for role-based access, Spring Data JPA with MySQL for storage, and MapStruct for mapping entities to DTOs. I worked on the backend and DevOps: the API is packaged as a Docker image and deployed with Docker Compose on AWS EC2 through a GitHub Actions workflow, and the frontend was also deployed on Vercel. The live deployments have since been taken down to avoid hosting costs.",
+    ],
+    features: [
+      {
+        title: "News Posting and Voting",
+        text: "Members can post news, and readers vote whether an article is fake or not fake. The credibility status updates from the vote counts, and news can be searched by title, content or reporter.",
+      },
+      {
+        title: "Comments",
+        text: "Registered users can comment on any news article, with image attachments supported.",
+      },
+      {
+        title: "Role-based Access",
+        text: "Visitors, readers, members and admins each get different permissions. Admins can change user roles and soft-delete or restore news and comments.",
+      },
+      {
+        title: "User Profiles and Management",
+        text: "Users register with JWT authentication, then edit their profile details and profile image.",
+      },
+    ],
+    challenges: [
+      {
+        title: "Role-based access",
+        text: "Visitors, readers, members and admins need different permissions, and only admins can see soft-deleted news and comments. Setting this up in Spring Security on top of JWT authentication took some effort.",
+      },
+      {
+        title: "Querying without hand-written SQL",
+        text: "The backend uses Spring Data JPA, so there were no manual SQL queries to write. Features like filtering news by status, searching by title, content or reporter, and paginating results had to be expressed through the repository layer instead. Learning to build these queries along with paginations was the main challenge on the backend.",
+      },
+    ],
+    results: [
+      "Gained hands-on experience with well-structured development on both the frontend and the backend, using appropriate tech stacks for each.",
+    ],
   },
   {
-    slug: 'project-three',
-    title: '[Project name 3]',
-    category: 'AI / Data',
-    year: '[YEAR]',
-    summary: '[One sentence: what it does and who it is for.]',
-    tags: ['Python', 'PyTorch', 'FastAPI'],
-    cover: '',
+    slug: "bookstore",
+    title: "Bookstore Web Application",
+    category: "Web",
+    year: "2025",
+    summary: "",
+    tags: ["Figma", "EJS", "CSS", "Bootstrap", "AWS(EC2)", "Docker"],
+    cover: "",
     stack: [
-      { group: 'Model', items: ['Python', 'PyTorch'] },
-      { group: 'API', items: ['FastAPI', 'Docker'] },
-      { group: 'Tools', items: ['Jupyter', 'Git'] },
+      { group: "", items: ["Figma", "EJS", "CSS", "Bootstrap", "AWS(EC2)", "Docker", "MySQL", "Git", "GitHub"] },
     ],
-    ...placeholderDetails(),
+    brief:
+      "[Three or four sentences: the problem, who it is for, and what the app does. Keep this short; the full story goes below.]",
+    facts: [
+      { label: "Role", value: "UI, Frontend [Homepage, Product-Detail Page, Cart Page]" },
+      { label: "Timeline", value: "Jan 2025 - Mar 2025" },
+      { label: "Team", value: "Team of 4" },
+      { label: "Status", value: "Completed" },
+    ],
+    links: [
+      { label: "Live demo", href: "https://example.com" },
+      {
+        label: "Source code",
+        href: "https://github.com/WaiYanMoeLwin/term-project-section-702-ninja-turtles",
+      },
+    ],
+    media: placeholderMedia(),
+    overview: [
+      "[Describe the problem this project solves and why you chose to build it.]",
+      "[Explain your approach: how you planned it, the main design decisions, and how the pieces fit together.]",
+    ],
+    features: [
+      { title: "[Feature 1]", text: "[What it does for the user.]" },
+      { title: "[Feature 2]", text: "[What it does for the user.]" },
+      { title: "[Feature 3]", text: "[What it does for the user.]" },
+    ],
+    challenges: [
+      {
+        title: "The hard part",
+        text: "[A specific problem you hit and how you solved it.]",
+      },
+      {
+        title: "What I would do next",
+        text: "[What you learned and what you would improve.]",
+      },
+    ],
+    results: [
+      "[What came out of it: users, grades, performance numbers, awards or feedback. Only include what you can back up.]",
+    ],
   },
   {
-    slug: 'project-four',
-    title: '[Project name 4]',
-    category: 'Web',
-    year: '[YEAR]',
-    summary: '[One sentence: what it does and who it is for.]',
-    tags: ['Nuxt', 'PostgreSQL'],
-    cover: '',
+    slug: "asteroid-game",
+    title: "Asteroid Game",
+    category: "Desktop Application",
+    year: "2024",
+    summary: "A JavaFX Asteroids Arcade shooter game with two playable ships.",
+    tags: ["Java", "JavaFX", "Maven", "JUnit", "Mockito"],
+    cover: "",
     stack: [
-      { group: 'Frontend', items: ['Nuxt', 'Tailwind CSS'] },
-      { group: 'Backend', items: ['PostgreSQL', 'REST API'] },
-      { group: 'Tools', items: ['Git', 'Vercel'] },
+      { group: "Language and UI", items: ["Java 22", "JavaFX"] },
+      { group: "Build and testing", items: ["Maven", "JUnit 5", "Mockito"] },
+      { group: "Tools", items: ["Git", "GitHub", "Log4j2"] },
     ],
-    ...placeholderDetails(),
+    brief:
+      "A JavaFX Asteroids Arcade shooter where you pilot a ship, blast asteroids and enemy ships, dodge a boss, and rack up score.",
+    facts: [
+      { label: "Role", value: "Full Stack" },
+      { label: "Timeline", value: "Oct 2024" },
+      { label: "Team", value: "Solo" },
+      { label: "Status", value: "Completed" },
+    ],
+    links: [
+      {
+        label: "Source code",
+        href: "https://github.com/minthantko17/asteroid_game",
+      },
+    ],
+    media: placeholderMedia(),
+    overview: [
+      "A desktop arcade shooter inspired by the classic Asteroids Game. The player flies a ship with the keyboard, aims with the mouse, and fights through waves of asteroids, enemy ships and a boss while building up a score.",
+      "The game is written in Java with JavaFX and organised into controllers (game loop and input handling), views (menu, ship selection, gameplay and game-over screens), models (player ships, enemies, asteroids, boss and bullets) and utilities (sprite animation and key-state helpers). It is built with Maven, uses Log4j2 for logging, and has JUnit 5 and Mockito tests.",
+    ],
+    features: [
+      {
+        title: "Two Playable Ships",
+        text: "A red ship whose special ability fires a radial burst, and a blue ship whose special ability freezes time and stops enemy movement. Specials need a full energy bar.",
+      },
+      {
+        title: "Varied Enemies",
+        text: "Asteroids that split into smaller ones when shot, a ship that chases the player, a ship that flies straight and fires lasers at the player's position, and a boss.",
+      },
+      {
+        title: "Full Game Flow",
+        text: "Main menu, ship and loadout selection, gameplay and game-over screens, with score tracking.",
+      },
+      {
+        title: "Sprite Animation and Custom Cursor",
+        text: "A sprite animation system and a custom mouse reticle for aiming.",
+      },
+    ],
+    challenges: [
+      {
+        title: "Making the animation",
+        text: "Animation is a different kind of task from normal coding: everything is driven by frames, so movement, shooting, sprite changes and effects all have to be worked out frame by frame instead of as a sequence of function calls. Getting the sprite animation and timing to look right took a lot of trial and error.",
+      },
+      {
+        title: "Timing and threads with JavaFX",
+        text: "JavaFX updates the UI on a single application thread, so the game runs from an AnimationTimer loop, with Timelines for timed events such as special-ability durations and flashes. Learning how that threading model works was hard, including bugs like ConcurrentModificationException when asteroids split while the game was looping over them. I fixed it by collecting new objects first and adding them afterwards.",
+      },
+    ],
+    results: [
+      "Learned how a game is built frame by frame: a game loop, timed events and sprite animation. Working with JavaFX's threading model and timing helped me deliver a smooth-running game.",
+    ],
   },
-]
+  {
+    slug: "image-edge-cropping",
+    title: "Image Edge Detection and Cropping App",
+    category: "Desktop Application",
+    year: "2024",
+    summary:
+      "A JavaFX desktop app that crops images and detects their edges in batches.",
+    tags: ["Java", "JavaFX", "Image Processing", "Maven"],
+    cover: "",
+    stack: [
+      { group: "Language and UI", items: ["Java", "JavaFX"] },
+      {
+        group: "Concurrency",
+        items: ["ExecutorService", "JavaFX Task", "CountDownLatch"],
+      },
+      { group: "Tools", items: ["Maven", "Git", "GitHub"] },
+    ],
+    brief:
+      "A JavaFX desktop app that detects edges in a batch of images using algorithms such as Canny, Sobel and Laplacian, and also crops images, with a concurret progress for each image.",
+    facts: [
+      { label: "Role", value: "Team Lead and Developer" },
+      { label: "Timeline", value: "Sep 2024 - Oct 2024" },
+      { label: "Team", value: "Team of 2" },
+      { label: "Status", value: "Completed" },
+    ],
+    links: [
+      {
+        label: "Source code",
+        href: "https://github.com/minthantko17/CMU_AdvancedProgrammingProject_1",
+      },
+    ],
+    media: placeholderMedia(),
+    overview: [
+      "Edge detection turns a photo into an outline of its shapes, but running it on one image at a time is slow when you have a whole set of them. This desktop app takes a batch of images, applies an edge detection algorithm with a threshold the user can adjust, previews the result, and saves the output to a chosen folder. It also includes a batch cropping tool.",
+      "The edge detection algorithms (Canny, Sobel, Laplacian and others) are based on existing implementations, which I studied, modified and tuned to get cleaner results. Each image is processed as its own JavaFX Task on a fixed thread pool of up to five threads, so the interface stays responsive and every image shows its own progress bar. A CountDownLatch tells the app when all tasks have finished.",
+    ],
+    features: [
+      {
+        title: "Edge Detection",
+        text: "Detect edges with Canny, Sobel and Laplacian algorithms, with an adjustable threshold slider and a preview of the result.",
+      },
+      {
+        title: "Concurrent Processing",
+        text: "Images are processed in parallel on a thread pool with per-image progress bars, so large batches finish faster and the interface stays responsive.",
+      },
+      {
+        title: "Batch Image Cropping",
+        text: "Load several images, adjust a crop rectangle on a preview, and crop them together.",
+      },
+      {
+        title: "Batch Input and Output",
+        text: "Process a whole set of images at once and save the results to a folder you choose.",
+      },
+    ],
+    challenges: [
+      {
+        title: "Understanding and tuning the algorithms",
+        text: "The edge detection algorithms came from existing code, so I first had to understand how each one works (for example, the gradients, kernels and thresholds behind Canny and Sobel). Then I modified them and adjusted their values, such as thresholds, over many trials to get better edge results.",
+      },
+      {
+        title: "Concurrent processing",
+        text: "Processing many images at once meant running each as a task on a thread pool, reporting progress back to the interface without blocking it, and knowing when every task had finished.",
+      },
+    ],
+    results: [
+      "Learned how concurrent processing works in practice, using a thread pool, tasks and progress reporting to process many images at once.",
+    ],
+  },
+  // {
+  //   slug: "bree-mobile",
+  //   title: "Bree: Mobile Store Management",
+  //   category: "Web",
+  //   year: "2024",
+  //   summary:
+  //     "A database-focused web app for managing a mobile phone store's data.",
+  //   tags: ["PHP", "MySQL", "Database Design", "CRUD", "XAMPP"],
+  //   cover: "",
+  //   stack: [
+  //     { group: "Web app", items: ["PHP", "HTML"] },
+  //     { group: "Database", items: ["MySQL", "SQL", "phpMyAdmin"] },
+  //     { group: "Tools", items: ["XAMPP", "Git", "GitHub"] },
+  //   ],
+  //   ...placeholderDetails(),
+  //   brief:
+  //     "A database-focused web app for a mobile phone store. Staff can create, read, update and delete records across more than twenty linked tables, check customer orders, and track shipments.",
+  //   facts: [
+  //     { label: "Role", value: "Lead developer (database and PHP)" },
+  //     { label: "Timeline", value: "Nov 2024" },
+  //     { label: "Team", value: "School group project, team of 2" },
+  //     { label: "Status", value: "Completed" },
+  //   ],
+  //   links: [
+  //     {
+  //       label: "Source code",
+  //       href: "https://github.com/minthantko17/breeMobile_databaseCRUD",
+  //     },
+  //   ],
+  //   overview: [
+  //     "A mobile phone store keeps track of a lot of connected information: branches, employees, suppliers, phones and accessories, customers, warranties, promotions, orders and shipments. This school project focuses on the database behind that. The aim was to design the schema well and build a simple web interface on top of it for managing the data.",
+  //     "The database is a MySQL schema of more than twenty tables joined by foreign keys, including a product hierarchy where phones and accessories (covers, chargers and headsets) extend a shared products table. The PHP interface reads each table's columns and keys directly from the database, so one set of create, read, update and delete pages works for every table. It runs locally on XAMPP, and sample data files are included to populate the tables.",
+  //   ],
+  //   features: [
+  //     {
+  //       title: "CRUD for Every Table",
+  //       text: "Create, read, update and delete records in any table from a single interface, with empty fields stored as NULL.",
+  //     },
+  //     {
+  //       title: "Dynamic Table Handling",
+  //       text: "The app discovers tables, columns and primary keys from the database itself, so the same code serves all of the tables.",
+  //     },
+  //     {
+  //       title: "Order Lookup",
+  //       text: "Look up orders by order ID or customer ID. The result joins customers, products, quantities and branches into one view.",
+  //     },
+  //     {
+  //       title: "Shipment Tracking",
+  //       text: "Find a shipment by its tracking number and see its status, date, method and cost.",
+  //     },
+  //     {
+  //       title: "Automatic Totals",
+  //       text: "Order line totals and order totals are recalculated from product prices and quantities whenever records change.",
+  //     },
+  //   ],
+  //   challenges: [
+  //     {
+  //       title: "Keeping it simple on purpose",
+  //       text: "This was a straightforward CRUD project, so the challenge was more about structure than difficulty. I wanted the database design to be clean, and to avoid writing a separate page for each of the tables. Reading table information from the database let one set of pages cover them all.",
+  //     },
+  //     {
+  //       title: "Linked data",
+  //       text: "With so many tables connected by foreign keys, changing one record can affect others. I learned to keep related data consistent, for example by recalculating order totals automatically instead of trusting typed-in values.",
+  //     },
+  //   ],
+  //   results: [
+  //     "Learned the basics of CRUD along with a database-first way of building an application: designing tables and relationships first, then building the interface on top of them.",
+  //   ],
+  // },
+];
 
 /** Filter labels for the home page, derived from the data. */
-export const projectCategories = ['All', ...new Set(projects.map((p) => p.category))]
+export const projectCategories = [
+  "All",
+  ...new Set(projects.map((p) => p.category)),
+];

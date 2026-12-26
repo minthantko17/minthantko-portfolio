@@ -5,43 +5,56 @@ import type { NavItem } from '@/types'
  * Media paths point to files in public/ (for example '/media/photo.jpg').
  */
 export const site = {
-  name: '[Your Name]',
-  initials: 'YN',
+  name: 'Min Thant Ko',
+  initials: 'MT',
   role: 'Software Engineer',
   availability: 'Open to junior roles',
-  location: '[City, Country]',
+  location: 'Chiang Mai, Thailand',
 
-  headline: "Hi, I'm [Your Name]. I build [the kind of software you build].",
+  headline: "Hi, I'm Min Thant Ko.",
+  subheadline: "Backend Engineering & Software Development",
   intro:
-    '[One or two sentences: your degree, what you enjoy working on, and what you are looking for next.]',
+    'Software Engineering student focused on backend development, \
+    with hand-on experience in Spring Boot and NestJS. \
+    Interested in API development, database design, real-time systems, \
+    and building scalable backend applications.',
 
   /** Leave empty to show the placeholder box. */
   photo: '',
   /** For example '/media/your-name-cv.pdf'. Leave empty to hide the button. */
   cvUrl: '',
 
-  email: 'email@example.com',
+  email: 'minthantko101@gmail.com',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/your-username' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-username' },
+    { label: 'GitHub', href: 'https://github.com/minthantko17' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/minthantko' },
   ],
 
   about: {
     paragraphs: [
-      '[Paragraph 1: who you are, where you studied, and what got you into software engineering.]',
-      '[Paragraph 2: how you like to work, what you are learning now, and what you want to do next.]',
+      'I am a Software Engineering student at Chiang Mai University, expected to graduate in March 2027. \
+      My primary interest is backend development, particularly designing APIs, managing databases, \
+      and building application logic using Java(Spring Boot) and TypeScript(NestJS).',
+
+      'Through academic and team-based projects, I have gained practical experience \
+      with database-driven applications, MVC architecture, Docker, and AWS (EC2) deployment. \
+      While I enjoy understanding the entire software development process, I am particularly \
+      motivated to deepen my backend engineering skills and build scalable, maintainable applications.',
     ],
     facts: [
-      { label: 'Based in', value: '[City, Country]' },
-      { label: 'Looking for', value: '[Junior / internship / remote]' },
-      { label: 'Languages', value: 'English' },
-      { label: 'Outside of code', value: '[Hobbies]' },
+      { label: 'Based in', value: 'Chiang Mai, Thailand' },
+      { label: 'Looking for', value: 'Backend Software Engineer' },
+      { label: 'Languages', value: 'English, Burmese' },
+      { label: 'Outside of code', value: 'Drawing, Gaming, Watching Movies' },
     ],
   },
 
   contact: {
-    title: "Let's work together",
-    text: '[A line inviting recruiters and teams to reach out. Mention the roles you are open to.]',
+    title: "Let's build something together",
+    text: 'I\'m looking for opportunities to grow as a backend engineer, \
+    contribute to real-world software projects, and work with a team \
+    where I can continue learning and improving. Feel free to reach out \
+    for internships, junior roles, or collaborations.',
   },
 }
 
