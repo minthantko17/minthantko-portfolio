@@ -87,7 +87,7 @@ export const projects: Project[] = [
       "Vercel",
       "AWS(EC2)",
     ],
-    cover: "",
+    cover: "/media/projects/evenite/evenite_cover.png",
     stack: [
       {
         group: "Frontend",
@@ -121,7 +121,23 @@ export const projects: Project[] = [
         href: "https://github.com/minthantko17/evenite-backend",
       },
     ],
-    media: placeholderMedia(),
+    media: [
+      { type: "video", src: "https://youtu.be/mI2I1S5KP7Y", label: "Promo video", orientation: "landscape" },
+      { type: "video", src: "https://youtu.be/NnOtlndm64c", label: "Presentation", orientation: "landscape" },
+      { type: "image", src: "/media/projects/evenite/evenite_ss1.png", label: "Home", alt: "Home page with event search and recommended events", orientation: "portrait" },
+      // { type: "image", src: "/media/projects/evenite/evenite_ss5.png", label: "Event details", alt: "Event details page with description and agenda", orientation: "portrait" },
+      { type: "image", src: "/media/projects/evenite/evenite_ss2.png", label: "Create an event", alt: "Choosing how to create an event: from a prompt, from an image or manually", orientation: "portrait" },
+      // { type: "image", src: "/media/projects/evenite/evenite_ss4.png", label: "Event form", alt: "Event creation form with banner upload and basic information", orientation: "portrait" },
+      // { type: "image", src: "/media/projects/evenite/evenite_ss6.png", label: "Registration form", alt: "Registration form with auto-filled profile fields", orientation: "portrait" },
+      { type: "image", src: "/media/projects/evenite/evenite_ss7.png", label: "Digital ticket", alt: "Digital ticket with a QR code for check-in", orientation: "portrait" },
+      { type: "image", src: "/media/projects/evenite/evenite_ss9.png", label: "My tickets", alt: "List of the user's tickets", orientation: "portrait" },
+      { type: "image", src: "/media/projects/evenite/evenite_ss3.png", label: "Discussion room", alt: "Event discussion room with announcements and chat", orientation: "portrait" },
+      // { type: "image", src: "/media/projects/evenite/evenite_ss8.png", label: "Manage events", alt: "Organizer's event list with status filters", orientation: "portrait" },
+      { type: "image", src: "/media/projects/evenite/evenite_ss11.png", label: "Scan ticket", alt: "Scanning a participant's ticket QR code to check in", orientation: "portrait" },
+      { type: "image", src: "/media/projects/evenite/evenite_ss12.png", label: "Attendance", alt: "Check-in list with attendance progress", orientation: "portrait" },
+      { type: "image", src: "/media/projects/evenite/evenite_ss13.png", label: "Analytics", alt: "Event analytics with registrations, attendance and timeline", orientation: "portrait" },
+      // { type: "image", src: "/media/projects/evenite/evenite_ss10.png", label: "Organizer profile", alt: "Organizer profile page", orientation: "portrait" },
+    ],
     overview: [
       "Joining a university event usually means juggling scattered tools: finding it on Facebook or in a chat, registering through a Google Form, signing in by hand at the door, creating a LINE group for event communication, and doing any analytics separately afterwards. Most event apps also target the general public, not a university community. Evenite brings all of this into one platform built for universities, where organizers can create events, collect registrations, check people in, chat with participants and see analytics in one place.",
       "The project followed the full software development life cycle, from requirements and documentation through design, implementation and testing to deployment. The frontend is built with Vue, Vite and TypeScript, and the NestJS backend uses Prisma with PostgreSQL, Socket.IO for real-time chat, and AI API calls for event creation. I worked on the backend, DevOps and testing, and deployed it with Docker on AWS EC2 and Vercel. The live deployment has since been taken down.",
@@ -189,7 +205,7 @@ export const projects: Project[] = [
       "Python",
       "Flask",
     ],
-    cover: "",
+    cover: "/media/projects/food_recommeandation_search/home.png",
     stack: [
       {
         group: "Frontend",
@@ -223,7 +239,12 @@ export const projects: Project[] = [
         href: "https://github.com/minthantko17/ir_food_recommendation_and_search_backend",
       },
     ],
-    media: placeholderMedia(),
+    media: [
+      { type: "image", src: "/media/projects/food_recommeandation_search/home.png", label: "Home", alt: "Home page with recipe search and recommendations", orientation: "landscape" },
+      { type: "image", src: "/media/projects/food_recommeandation_search/search.png", label: "Search", alt: "Recipe search results", orientation: "landscape" },
+      { type: "image", src: "/media/projects/food_recommeandation_search/food-recipe.png", label: "Recipe", alt: "Recipe detail page", orientation: "landscape" },
+      { type: "image", src: "/media/projects/food_recommeandation_search/bookmarks.png", label: "Bookmarks", alt: "Bookmarked recipes organised in folders", orientation: "landscape" },
+    ],
     overview: [
       "Recipe sites are easy to browse but hard to search well: a single typo or an unfamiliar dish name often returns nothing useful. I built this project to explore how classic Information Retrieval techniques can make searching a large recipe collection (522k recipes) fast and forgiving, and how bookmarks can drive personalised suggestions.",
       "The backend is a Flask API. Recipes are cleaned and indexed offline with a BM25 ranking model, and a spell checker built from the dataset's own vocabulary corrects queries before they are stemmed and searched. For recommendations, an LDA topic model (50 topics) turns each recipe into a topic vector, so the system can suggest recipes similar to the ones a user has bookmarked. User accounts, bookmarks and folders are stored in SQLite and protected with JWT authentication. The Vue 3 frontend, built with TypeScript, Pinia and Tailwind CSS, handles search, bookmarking, folders and recommendations.",
@@ -366,7 +387,7 @@ export const projects: Project[] = [
     summary:
       "An online bookstore with a customer storefront and an admin back office.",
     tags: ["Node.js", "Express", "EJS", "MySQL", "Docker", "Figma"],
-    cover: "",
+    cover: "/media/projects/bookstore/home1.png",
     stack: [
       { group: "Design", items: ["Figma"] },
       { group: "Frontend", items: ["EJS", "CSS", "Bootstrap"] },
@@ -399,7 +420,17 @@ export const projects: Project[] = [
         href: "https://www.youtube.com/watch?v=C2mFNdNEbUM",
       },
     ],
-    media: placeholderMedia(),
+    media: [
+      { type: "video", src: "https://www.youtube.com/watch?v=C2mFNdNEbUM", label: "Demo video", orientation: "landscape" },
+      { type: "image", src: "/media/projects/bookstore/home1.png", label: "Home page 1", alt: "Bookstore home page", orientation: "landscape" },
+      { type: "image", src: "/media/projects/bookstore/home2.png", label: "Home page 2", alt: "Bookstore home page, lower section", orientation: "landscape" },
+      { type: "image", src: "/media/projects/bookstore/category.png", label: "Category", alt: "Books browsed by category", orientation: "landscape" },
+      { type: "image", src: "/media/projects/bookstore/book_detail.png", label: "Book detail", alt: "Book detail page with editions and prices", orientation: "landscape" },
+      { type: "image", src: "/media/projects/bookstore/cart.png", label: "Shopping cart", alt: "Shopping cart", orientation: "landscape" },
+      { type: "image", src: "/media/projects/bookstore/checkout.png", label: "Checkout", alt: "Checkout page", orientation: "landscape" },
+      { type: "image", src: "/media/projects/bookstore/admin_dashboard1.png", label: "Admin dashboard 1", alt: "Admin back office for managing books", orientation: "landscape" },
+      { type: "image", src: "/media/projects/bookstore/admin_dashboard2.png", label: "Admin dashboard 2", alt: "Admin back office for categories and discounts", orientation: "landscape" },
+    ],
     overview: [
       "A bookstore needs two sides: a storefront where customers find and buy books, and a back office where staff keep the catalogue up to date. This school team project (a team of four) builds both as one web application, with books available in softcover and hardcover and in new and used condition, plus discounts on selected titles.",
       "The server is built with Node.js and Express, renders pages with EJS templates, and stores data in MySQL. Customer and admin logins use sessions stored in MySQL with bcrypt-hashed passwords, and Multer handles book cover uploads. The whole app, including the database, runs with Docker Compose. I designed the interface in Figma and built the homepage, product detail page and cart page. Checkout is a demonstration: no payment is processed and no order is recorded.",
@@ -443,7 +474,7 @@ export const projects: Project[] = [
     year: "2024",
     summary: "A JavaFX Asteroids Arcade shooter game with two playable ships.",
     tags: ["Java", "JavaFX", "Maven", "JUnit", "Mockito"],
-    cover: "",
+    cover: "/media/projects/asteroid_game/red_ship.png",
     stack: [
       { group: "Language and UI", items: ["Java 22", "JavaFX"] },
       { group: "Build and testing", items: ["Maven", "JUnit 5", "Mockito"] },
@@ -463,7 +494,16 @@ export const projects: Project[] = [
         href: "https://github.com/minthantko17/asteroid_game",
       },
     ],
-    media: placeholderMedia(),
+    media: [
+      { type: "video", src: "https://youtu.be/-m2tAZKJDnE", label: "Gameplay demo", orientation: "landscape" },
+      { type: "video", src: "https://youtu.be/Y-QtBWGk9DI", label: "Promo video", orientation: "landscape" },
+      { type: "image", src: "/media/projects/asteroid_game/ship_selection.png", label: "Ship selection", alt: "Choosing between the red and blue ship", orientation: "landscape" },
+      { type: "image", src: "/media/projects/asteroid_game/red_ship.png", label: "Red ship", alt: "Red ship with the radial burst ability", orientation: "landscape" },
+      { type: "image", src: "/media/projects/asteroid_game/blue_ship.jpg", label: "Blue ship", alt: "Blue ship with the time freeze ability", orientation: "landscape" },
+      { type: "image", src: "/media/projects/asteroid_game/boss_fight.jpg", label: "Boss fight", alt: "Fighting the boss", orientation: "landscape" },
+      { type: "image", src: "/media/projects/asteroid_game/victory.jpg", label: "Victory", alt: "Victory screen", orientation: "landscape" },
+      { type: "image", src: "/media/projects/asteroid_game/asteroids_how_to_play.png", label: "How to play", alt: "How to play and controls screen", orientation: "landscape" },
+    ],
     overview: [
       "A desktop arcade shooter inspired by the classic Asteroids Game. The player flies a ship with the keyboard, aims with the mouse, and fights through waves of asteroids, enemy ships and a boss while building up a score.",
       "The game is written in Java with JavaFX and organised into controllers (game loop and input handling), views (menu, ship selection, gameplay and game-over screens), models (player ships, enemies, asteroids, boss and bullets) and utilities (sprite animation and key-state helpers). It is built with Maven, uses Log4j2 for logging, and has JUnit 5 and Mockito tests.",
