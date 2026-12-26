@@ -40,9 +40,15 @@ import { asset } from '@/utils/asset'
           View projects
           <AppIcon name="arrow-right" :size="18" class="transition-transform duration-200 group-hover:translate-x-1" />
         </RouterLink>
-        <a v-if="site.cvUrl" :href="asset(site.cvUrl)" download class="btn btn-secondary">
-          Download CV
-          <AppIcon name="download" :size="18" />
+        <a
+          v-if="site.resumeUrl"
+          :href="asset(site.resumeUrl)"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary"
+        >
+          View Resume
+          <AppIcon name="arrow-up-right" :size="18" />
         </a>
         <RouterLink v-else :to="{ path: '/', hash: '#contact' }" class="btn btn-secondary">
           Get in touch

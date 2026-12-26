@@ -21,8 +21,8 @@ export const site = {
 
   /** Leave empty to show the placeholder box. */
   photo: '/media/me/minthantko_1.jpg',
-  /** For example '/media/your-name-cv.pdf'. Leave empty to hide the button. */
-  cvUrl: '',
+  /** Resume file or link (here: Google Drive viewer link, opens in a new tab). Leave empty to hide the button. */
+  resumeUrl: 'https://drive.google.com/file/d/1V3hOrLW60GFbgYPPCXMzut301UrBNBsB/view?usp=sharing',
 
   email: 'minthantko101@gmail.com',
   socials: [
